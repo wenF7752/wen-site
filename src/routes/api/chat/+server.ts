@@ -1,6 +1,5 @@
 import { json } from '@sveltejs/kit'
 import type { RequestHandler } from './$types'
-import { createOpenAI } from '@ai-sdk/openai'
 import {
 	streamText,
 	stepCountIs,
@@ -12,6 +11,7 @@ import {
 } from 'ai'
 import { z } from 'zod/v4'
 import { env } from '$env/dynamic/private'
+import { CHAT_PROVIDER_OPTIONS, createChatModel } from '$lib/server/chat-model'
 import { embedQuery, retrieveContext, buildSystemPrompt } from '$lib/server/rag'
 import { isGreeting, getGreetingResponse, getSuggestedFollowUps } from '$lib/server/query-router'
 import { checkRate } from '$lib/server/rate-limit'
@@ -23,8 +23,8 @@ const MAX_MESSAGE_LENGTH = 500
 const MAX_CONVERSATION_LENGTH = 10
 // Hard cap on incoming payload size; the server still slices to MAX_CONVERSATION_LENGTH.
 const MAX_REQUEST_MESSAGES = 100
-// Sized for multi-step tool flows (draft + send), not just a single text reply.
-const MAX_OUTPUT_TOKENS = 800
+// Per step. Covers the model's reasoning tokens as well as the visible reply.
+const MAX_OUTPUT_TOKENS = 2500
 const MAX_TOOL_STEPS = 8
 
 // Loose schema: top-level shape is validated, but message/part objects pass through
@@ -197,11 +197,6 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 		}
 		const systemPrompt = buildSystemPrompt(retrieval.contextText)
 
-		const moonshot = createOpenAI({
-			apiKey,
-			baseURL: 'https://api.moonshot.ai/v1'
-		})
-
 		const stream = createUIMessageStream({
 			execute: async ({ writer }) => {
 				try {
@@ -211,7 +206,8 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 					const modelMessages = await convertToModelMessages(recentMessages as UIMessage[])
 
 					const result = streamText({
-						model: moonshot.chat('kimi-k2.6'),
+						model: createChatModel(apiKey),
+						providerOptions: CHAT_PROVIDER_OPTIONS,
 						system: systemPrompt,
 						messages: modelMessages,
 						tools,
@@ -248,5 +244,5 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 
 export const config = {
 	runtime: 'nodejs22.x',
-	maxDuration: 30
+	maxDuration: 60
 }

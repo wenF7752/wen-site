@@ -1,6 +1,6 @@
 import { generateText, tool, type UIMessageStreamWriter } from 'ai'
-import { createOpenAI } from '@ai-sdk/openai'
 import { env } from '$env/dynamic/private'
+import { CHAT_PROVIDER_OPTIONS, createChatModel } from '$lib/server/chat-model'
 import { buildSubject, sendContactEmail } from '$lib/server/email'
 import { checkRate } from '$lib/server/rate-limit'
 import {
@@ -93,13 +93,9 @@ export function createEmailTools(writer: UIMessageStreamWriter, ip: string) {
 					throw new Error('MOONSHOT_API_KEY is not configured')
 				}
 
-				const moonshot = createOpenAI({
-					apiKey,
-					baseURL: 'https://api.moonshot.ai/v1'
-				})
-
 				const result = await generateText({
-					model: moonshot.chat('kimi-k2.6'),
+					model: createChatModel(apiKey),
+					providerOptions: CHAT_PROVIDER_OPTIONS,
 					system: DRAFT_SYSTEM_PROMPT,
 					prompt: `<visitor_input>
 Name: ${input.name}
@@ -108,7 +104,8 @@ Reason for reaching out: ${input.intent}
 </visitor_input>
 
 Write the email body now. Stay under ${MAX_DRAFT_BODY_CHARS} characters.`,
-					maxOutputTokens: 130
+					// Covers reasoning tokens too. capBody enforces the visible length.
+					maxOutputTokens: 2000
 				})
 
 				const rawBody = result.text.trim()
