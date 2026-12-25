@@ -1,10 +1,10 @@
-// Test helper, imported by specs only. It runs both real migration files in PGlite.
+// Test helper, imported by specs only. It runs the real migration files in PGlite.
 
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { vector } from '@electric-sql/pglite-pgvector';
 
-const MIGRATIONS = ['001_rag_setup.sql', '002_jd_match.sql'];
+const MIGRATIONS = ['001_rag_setup.sql', '002_jd_match.sql', '003_documents_rls.sql'];
 
 export async function createTestDb() {
 	const db = new PGlite({ extensions: { vector } });
