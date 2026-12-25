@@ -5,6 +5,7 @@
 ## About
 
 - [Home](https://wenfang.dev/): Single-page portfolio covering hero, AI workflow, projects, experience, and contact.
+- [Star map](https://wenfang.dev/map): Passages drawn as stars, showing what keyword search and vector search each find. Visitors can ask a question or add their own TXT, Markdown, or PDF file.
 - Location: Phoenix, Arizona, USA. Open to remote roles.
 - Languages: English.
 

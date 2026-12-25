@@ -98,6 +98,10 @@ The portfolio chatbot's client uses Svelte 5 runes exclusively with the Vercel A
 
 A visitor pastes a job description, and the agent looks in this knowledge base for evidence behind each requirement. The model chooses the search queries and whether to search again, while code limits the number of steps and checks every quote. Each requirement ends as holds, thin, or breaks, with no overall score. The job description is not stored, a daily spending cap applies, and an email goes out only after the visitor approves the draft.
 
+#### Star map
+
+The page at https://wenfang.dev/map draws passages from this knowledge base as stars. For a question, it shows which passages keyword search and vector search find, and where the merged ranking puts them. A typed question runs retrieval only, with no chat model. Visitors can also add a TXT, Markdown, or PDF file, or paste text, and place it next to Wen's passages. The file is read in the browser, its text goes to OpenAI to be turned into embeddings, and this site does not store it.
+
 ### Omabite
 
 Live: https://omabite.food

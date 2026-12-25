@@ -9,7 +9,8 @@ export const GET: RequestHandler = () => {
 	const urls = [
 		{ loc: `${SITE}/`, changefreq: 'monthly', priority: '1.0' },
 		{ loc: `${SITE}/match`, changefreq: 'monthly', priority: '0.8' },
-		{ loc: `${SITE}/eval`, changefreq: 'monthly', priority: '0.8' }
+		{ loc: `${SITE}/eval`, changefreq: 'monthly', priority: '0.8' },
+		{ loc: `${SITE}/map`, changefreq: 'monthly', priority: '0.8' }
 	]
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
