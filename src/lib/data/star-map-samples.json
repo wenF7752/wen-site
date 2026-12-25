@@ -1,0 +1,1408 @@
+{
+	"recordedOn": "2026-12-25",
+	"alice": {
+		"id": "alice",
+		"name": "Alice in Wonderland",
+		"stars": [
+			{
+				"key": "",
+				"title": "Alice was beginning to get very",
+				"tier": null,
+				"text": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?” So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.",
+				"wide": [221, 141],
+				"tall": [83, 122],
+				"closest": [
+					{ "star": 36, "similarity": 0.19740551167365084 },
+					{ "star": 33, "similarity": 0.19494269797871766 },
+					{ "star": 32, "similarity": 0.18306063766792136 }
+				]
+			},
+			{
+				"key": "",
+				"title": "There was nothing so very remarkable",
+				"tier": null,
+				"text": "There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”",
+				"wide": [297, 39],
+				"tall": [22, 166],
+				"closest": [
+					{ "star": 16, "similarity": 0.13049556159649 },
+					{ "star": 33, "similarity": 0.11346493429869042 },
+					{ "star": 15, "similarity": 0.11289802618057365 }
+				]
+			},
+			{
+				"key": "",
+				"title": "(when she thought it over afterwards",
+				"tier": null,
+				"text": "(when she thought it over afterwards, it occurred to her that she ought to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.",
+				"wide": [264, 74],
+				"tall": [57, 150],
+				"closest": [
+					{ "star": 31, "similarity": 0.19030151430001752 },
+					{ "star": 33, "similarity": 0.18846301737364968 },
+					{ "star": 26, "similarity": 0.17654675415542442 }
+				]
+			},
+			{
+				"key": "",
+				"title": "In another moment down went Alice",
+				"tier": null,
+				"text": "In another moment down went Alice after it, never once considering how in the world she was to get out again. The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.\nEither the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next.",
+				"wide": [251, 366],
+				"tall": [226, 122],
+				"closest": [
+					{ "star": 33, "similarity": 0.20429785122907873 },
+					{ "star": 26, "similarity": 0.1813972250211009 },
+					{ "star": 35, "similarity": 0.16787539321506983 }
+				]
+			},
+			{
+				"key": "",
+				"title": "First, she tried to look down",
+				"tier": null,
+				"text": "First, she tried to look down and make out what she was coming to, but it was too dark to see anything; then she looked at the sides of the well, and noticed that they were filled with cupboards and book-shelves; here and there she saw maps and pictures hung upon pegs. She took down a jar from one of the shelves as she passed; it was labelled “ORANGE MARMALADE”, but to her great disappointment it was empty: she did not like to drop the jar for fear of killing somebody underneath, so managed to put it into one of the cupboards as she fell past it.",
+				"wide": [164, 370],
+				"tall": [247, 90],
+				"closest": [
+					{ "star": 33, "similarity": 0.26275020990556186 },
+					{ "star": 13, "similarity": 0.19250611370830484 },
+					{ "star": 35, "similarity": 0.1925057072608638 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“Well!” thought Alice to herself, “after",
+				"tier": null,
+				"text": "“Well!” thought Alice to herself, “after such a fall as this, I shall think nothing of tumbling down stairs! How brave they’ll all think me at home! Why, I wouldn’t say anything about it, even if I fell off the top of the house!” (Which was very likely true.)\nDown, down, down. Would the fall never come to an end? “I wonder how many miles I’ve fallen by this time?” she said aloud. “I must be getting somewhere near the centre of the earth.",
+				"wide": [291, 389],
+				"tall": [252, 149],
+				"closest": [
+					{ "star": 35, "similarity": 0.16323051299954727 },
+					{ "star": 33, "similarity": 0.15551789796384696 },
+					{ "star": 26, "similarity": 0.1346294081471342 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Let me see: that would be",
+				"tier": null,
+				"text": "Let me see: that would be four thousand miles down, I think—” (for, you see, Alice had learnt several things of this sort in her lessons in the schoolroom, and though this was not a very good opportunity for showing off her knowledge, as there was no one to listen to her, still it was good practice to say it over) “—yes, that’s about the right distance—but then I wonder what Latitude or Longitude I’ve got to?” (Alice had no idea what Latitude was, or Longitude either, but thought they were nice grand words to say.)\nPresently she began again. “I wonder if I shall fall right through the earth!",
+				"wide": [337, 394],
+				"tall": [254, 187],
+				"closest": [
+					{ "star": 35, "similarity": 0.14958131122349982 },
+					{ "star": 14, "similarity": 0.13767726266019054 },
+					{ "star": 17, "similarity": 0.13737277889271127 }
+				]
+			},
+			{
+				"key": "",
+				"title": "How funny it’ll seem to come",
+				"tier": null,
+				"text": "How funny it’ll seem to come out among the people that walk with their heads downward! The Antipathies, I think—” (she was rather glad there was no one listening, this time, as it didn’t sound at all the right word) “—but I shall have to ask them what the name of the country is, you know. Please, Ma’am, is this New Zealand or Australia?” (and she tried to curtsey as she spoke—fancy curtseying as you’re falling through the air! Do you think you could manage it?) “And what an ignorant little girl she’ll think me for asking! No, it’ll never do to ask: perhaps I shall see it written up somewhere.”\nDown, down, down.",
+				"wide": [297, 434],
+				"tall": [289, 156],
+				"closest": [
+					{ "star": 16, "similarity": 0.21832230455760282 },
+					{ "star": 35, "similarity": 0.17491683149472692 },
+					{ "star": 33, "similarity": 0.1577431302301875 }
+				]
+			},
+			{
+				"key": "",
+				"title": "There was nothing else to do",
+				"tier": null,
+				"text": "There was nothing else to do, so Alice soon began talking again. “Dinah’ll miss me very much to-night, I should think!” (Dinah was the cat.) “I hope they’ll remember her saucer of milk at tea-time. Dinah my dear! I wish you were down here with me! There are no mice in the air, I’m afraid, but you might catch a bat, and that’s very like a mouse, you know. But do cats eat bats, I wonder?” And here Alice began to get rather sleepy, and went on saying to herself, in a dreamy sort of way, “Do cats eat bats? Do cats eat bats?” and sometimes, “Do bats eat cats?”",
+				"wide": [641, 136],
+				"tall": [93, 330],
+				"closest": [
+					{ "star": 29, "similarity": 0.14727605227858476 },
+					{ "star": 36, "similarity": 0.1299344279692889 },
+					{ "star": 33, "similarity": 0.12923423430893877 }
+				]
+			},
+			{
+				"key": "",
+				"title": "for, you see, as she couldn’t",
+				"tier": null,
+				"text": "for, you see, as she couldn’t answer either question, it didn’t much matter which way she put it. She felt that she was dozing off, and had just begun to dream that she was walking hand in hand with Dinah, and saying to her very earnestly, “Now, Dinah, tell me the truth: did you ever eat a bat?” when suddenly, thump! thump! down she came upon a heap of sticks and dry leaves, and the fall was over.",
+				"wide": [594, 133],
+				"tall": [82, 293],
+				"closest": [
+					{ "star": 33, "similarity": 0.27118577735006966 },
+					{ "star": 35, "similarity": 0.1698698905648257 },
+					{ "star": 34, "similarity": 0.16036281688349163 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Alice was not a bit hurt",
+				"tier": null,
+				"text": "Alice was not a bit hurt, and she jumped up on to her feet in a moment: she looked up, but it was all dark overhead; before her was another long passage, and the White Rabbit was still in sight, hurrying down it. There was not a moment to be lost: away went Alice like the wind, and was just in time to hear it say, as it turned a corner, “Oh my ears and whiskers, how late it’s getting!” She was close behind it when she turned the corner, but the Rabbit was no longer to be seen: she found herself in a long, low hall, which was lit up by a row of lamps hanging from the roof.",
+				"wide": [231, 42],
+				"tall": [27, 128],
+				"closest": [
+					{ "star": 33, "similarity": 0.18346219440365985 },
+					{ "star": 16, "similarity": 0.1573591850944922 },
+					{ "star": 35, "similarity": 0.14880731096013733 }
+				]
+			},
+			{
+				"key": "",
+				"title": "There were doors all round the",
+				"tier": null,
+				"text": "There were doors all round the hall, but they were all locked; and when Alice had been all the way down one side and up the other, trying every door, she walked sadly down the middle, wondering how she was ever to get out again.",
+				"wide": [152, 204],
+				"tall": [135, 67],
+				"closest": [
+					{ "star": 35, "similarity": 0.15472060749658567 },
+					{ "star": 38, "similarity": 0.148413367592525 },
+					{ "star": 33, "similarity": 0.14407046437261783 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Suddenly she came upon a little",
+				"tier": null,
+				"text": "Suddenly she came upon a little three-legged table, all made of solid glass; there was nothing on it except a tiny golden key, and Alice’s first thought was that it might belong to one of the doors of the hall; but, alas! either the locks were too large, or the key was too small, but at any rate it would not open any of them. However, on the second time round, she came upon a low curtain she had not noticed before, and behind it was a little door about fifteen inches high: she tried the little golden key in the lock, and to her great delight it fitted!",
+				"wide": [164, 249],
+				"tall": [167, 89],
+				"closest": [
+					{ "star": 14, "similarity": 0.1819557155158691 },
+					{ "star": 33, "similarity": 0.1656778683770881 },
+					{ "star": 13, "similarity": 0.14782545661194035 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Alice opened the door and found",
+				"tier": null,
+				"text": "Alice opened the door and found that it led into a small passage, not much larger than a rat-hole: she knelt down and looked along the passage into the loveliest garden you ever saw. How she longed to get out of that dark hall, and wander about among those beds of bright flowers and those cool fountains, but she could not even get her head through the doorway; “and even if my head would go through,” thought poor Alice, “it would be of very little use without my shoulders. Oh, how I wish I could shut up like a telescope! I think I could, if I only knew how to begin.”",
+				"wide": [193, 178],
+				"tall": [109, 94],
+				"closest": [
+					{ "star": 33, "similarity": 0.17609067905277698 },
+					{ "star": 23, "similarity": 0.16966656580598283 },
+					{ "star": 2, "similarity": 0.1686071856303215 }
+				]
+			},
+			{
+				"key": "",
+				"title": "For, you see, so many out",
+				"tier": null,
+				"text": "For, you see, so many out-of-the-way things had happened lately, that Alice had begun to think that very few things indeed were really impossible.\nThere seemed to be no use in waiting by the little door, so she went back to the table, half hoping she might find another key on it, or at any rate a book of rules for shutting people up like telescopes: this time she found a little bottle on it, (“which certainly was not here before,” said Alice,) and round the neck of the bottle was a paper label, with the words “DRINK ME,” beautifully printed on it in large letters.",
+				"wide": [125, 280],
+				"tall": [185, 56],
+				"closest": [
+					{ "star": 33, "similarity": 0.20149153903878414 },
+					{ "star": 29, "similarity": 0.17421780737976178 },
+					{ "star": 36, "similarity": 0.16677752065144347 }
+				]
+			},
+			{
+				"key": "",
+				"title": "It was all very well to",
+				"tier": null,
+				"text": "It was all very well to say “Drink me,” but the wise little Alice was not going to do that in a hurry.",
+				"wide": [106, 322],
+				"tall": [223, 60],
+				"closest": [
+					{ "star": 33, "similarity": 0.1417718218652908 },
+					{ "star": 36, "similarity": 0.09298607968372608 },
+					{ "star": 29, "similarity": 0.0872590771848536 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“No, I’ll look first,” she said",
+				"tier": null,
+				"text": "“No, I’ll look first,” she said, “and see whether it’s marked ‘poison’ or not”; for she had read several nice little histories about children who had got burnt, and eaten up by wild beasts and other unpleasant things, all because they would not remember the simple rules their friends had taught them: such as, that a red-hot poker will burn you if you hold it too long; and that if you cut your finger very deeply with a knife, it usually bleeds; and she had never forgotten that, if you drink much from a bottle marked “poison,” it is almost certain to disagree with you, sooner or later.",
+				"wide": [88, 374],
+				"tall": [254, 39],
+				"closest": [
+					{ "star": 33, "similarity": 0.28419689611814647 },
+					{ "star": 26, "similarity": 0.16647740040070858 },
+					{ "star": 25, "similarity": 0.13793604426714978 }
+				]
+			},
+			{
+				"key": "",
+				"title": "However, this bottle was not marked",
+				"tier": null,
+				"text": "However, this bottle was not marked “poison,” so Alice ventured to taste it, and finding it very nice, (it had, in fact, a sort of mixed flavour of cherry-tart, custard, pine-apple, roast turkey, toffee, and hot buttered toast,) she very soon finished it off. “What a curious feeling!” said Alice; “I must be shutting up like a telescope.”",
+				"wide": [53, 316],
+				"tall": [204, 23],
+				"closest": [
+					{ "star": 12, "similarity": 0.17968575835107004 },
+					{ "star": 33, "similarity": 0.16089185507269121 },
+					{ "star": 29, "similarity": 0.1398166936324401 }
+				]
+			},
+			{
+				"key": "",
+				"title": "And so it was indeed: she",
+				"tier": null,
+				"text": "And so it was indeed: she was now only ten inches high, and her face brightened up at the thought that she was now the right size for going through the little door into that lovely garden. First, however, she waited for a few minutes to see if she was going to shrink any further: she felt a little nervous about this; “for it might end, you know,” said Alice to herself, “in my going out altogether, like a candle. I wonder what I should be like then?” And she tried to fancy what the flame of a candle is like after the candle is blown out, for she could not remember ever having seen such a thing.",
+				"wide": [43, 177],
+				"tall": [117, 34],
+				"closest": [
+					{ "star": 34, "similarity": 0.1592721618695805 },
+					{ "star": 2, "similarity": 0.14830155089873642 },
+					{ "star": 14, "similarity": 0.13932718580474557 }
+				]
+			},
+			{
+				"key": "",
+				"title": "After a while, finding that nothing",
+				"tier": null,
+				"text": "After a while, finding that nothing more happened, she decided on going into the garden at once; but, alas for poor Alice! when she got to the door, she found she had forgotten the little golden key, and when she went back to the table for it, she found she could not possibly reach it: she could see it quite plainly through the glass, and she tried her best to climb up one of the legs of the table, but it was too slippery; and when she had tired herself out with trying, the poor little thing sat down and cried.\n“Come, there’s no use in crying like that!”",
+				"wide": [209, 230],
+				"tall": [140, 116],
+				"closest": [
+					{ "star": 33, "similarity": 0.1583480145754379 },
+					{ "star": 14, "similarity": 0.14255689868247146 },
+					{ "star": 13, "similarity": 0.13363078072450207 }
+				]
+			},
+			{
+				"key": "",
+				"title": "said Alice to herself, rather sharply",
+				"tier": null,
+				"text": "said Alice to herself, rather sharply; “I advise you to leave off this minute!” She generally gave herself very good advice, (though she very seldom followed it), and sometimes she scolded herself so severely as to bring tears into her eyes; and once she remembered trying to box her own ears for having cheated herself in a game of croquet she was playing against herself, for this curious child was very fond of pretending to be two people. “But it’s no use now,” thought poor Alice, “to pretend to be two people! Why, there’s hardly enough of me left to make one respectable person!”",
+				"wide": [354, 212],
+				"tall": [148, 190],
+				"closest": [
+					{ "star": 36, "similarity": 0.19283300918749546 },
+					{ "star": 8, "similarity": 0.1669266431192682 },
+					{ "star": 29, "similarity": 0.1579164267857891 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Soon her eye fell on a",
+				"tier": null,
+				"text": "Soon her eye fell on a little glass box that was lying under the table: she opened it, and found in it a very small cake, on which the words “EAT ME” were beautifully marked in currants. “Well, I’ll eat it,” said Alice, “and if it makes me grow larger, I can reach the key; and if it makes me grow smaller, I can creep under the door; so either way I’ll get into the garden, and I don’t care which happens!”",
+				"wide": [57, 251],
+				"tall": [164, 25],
+				"closest": [
+					{ "star": 12, "similarity": 0.18839556864440965 },
+					{ "star": 14, "similarity": 0.1521397916631031 },
+					{ "star": 36, "similarity": 0.1498336286264248 }
+				]
+			},
+			{
+				"key": "",
+				"title": "She ate a little bit, and",
+				"tier": null,
+				"text": "She ate a little bit, and said anxiously to herself, “Which way? Which way?”, holding her hand on the top of her head to feel which way it was growing, and she was quite surprised to find that she remained the same size: to be sure, this generally happens when one eats cake, but Alice had got so much into the way of expecting nothing but out-of-the-way things to happen, that it seemed quite dull and stupid for life to go on in the common way. So she set to work, and very soon finished off the cake.\n“Curiouser and curiouser!”",
+				"wide": [18, 227],
+				"tall": [135, 0],
+				"closest": [
+					{ "star": 34, "similarity": 0.17361441226022123 },
+					{ "star": 16, "similarity": 0.15815748052022371 },
+					{ "star": 23, "similarity": 0.15705185165131752 }
+				]
+			},
+			{
+				"key": "",
+				"title": "cried Alice (she was so much",
+				"tier": null,
+				"text": "cried Alice (she was so much surprised, that for the moment she quite forgot how to speak good English); “now I’m opening out like the largest telescope that ever was! Good-bye, feet!” (for when she looked down at her feet, they seemed to be almost out of sight, they were getting so far off). “Oh, my poor little feet, I wonder who will put on your shoes and stockings for you now, dears? I’m sure I shan’t be able! I shall be a great deal too far off to trouble myself about you: you must manage the best way you can;—but I must be kind to them,” thought Alice, “or perhaps they won’t walk the way I want to go!",
+				"wide": [118, 141],
+				"tall": [91, 61],
+				"closest": [
+					{ "star": 29, "similarity": 0.13106428982246143 },
+					{ "star": 23, "similarity": 0.12609934792897093 },
+					{ "star": 36, "similarity": 0.1253608726590869 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Let me see: I’ll give them",
+				"tier": null,
+				"text": "Let me see: I’ll give them a new pair of boots every Christmas.”\nAnd she went on planning to herself how she would manage it. “They must go by the carrier,” she thought; “and how funny it’ll seem, sending presents to one’s own feet! And how odd the directions will look! Alice’s Right Foot, Esq., Hearthrug, near the Fender, (with Alice’s love). Oh dear, what nonsense I’m talking!” Just then her head struck against the roof of the hall: in fact she was now more than nine feet high, and she at once took up the little golden key and hurried off to the garden door.",
+				"wide": [88, 106],
+				"tall": [59, 39],
+				"closest": [
+					{ "star": 29, "similarity": 0.15504411676670316 },
+					{ "star": 16, "similarity": 0.15324843321923254 },
+					{ "star": 14, "similarity": 0.14752491049421224 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Poor Alice! It was as much",
+				"tier": null,
+				"text": "Poor Alice! It was as much as she could do, lying down on one side, to look through into the garden with one eye; but to get through was more hopeless than ever: she sat down and began to cry again. “You ought to be ashamed of yourself,” said Alice, “a great girl like you,” (she might well say this), “to go on crying in this way! Stop this moment, I tell you!” But she went on all the same, shedding gallons of tears, until there was a large pool all round her, about four inches deep and reaching half down the hall.",
+				"wide": [293, 212],
+				"tall": [136, 154],
+				"closest": [
+					{ "star": 33, "similarity": 0.16966826515877642 },
+					{ "star": 35, "similarity": 0.15616191399874424 },
+					{ "star": 2, "similarity": 0.13977732380203634 }
+				]
+			},
+			{
+				"key": "",
+				"title": "After a time she heard a",
+				"tier": null,
+				"text": "After a time she heard a little pattering of feet in the distance, and she hastily dried her eyes to see what was coming. It was the White Rabbit returning, splendidly dressed, with a pair of white kid gloves in one hand and a large fan in the other: he came trotting along in a great hurry, muttering to himself as he came, “Oh! the Duchess, the Duchess! Oh! won’t she be savage if I’ve kept her waiting!”",
+				"wide": [183, 37],
+				"tall": [33, 82],
+				"closest": [
+					{ "star": 33, "similarity": 0.15523340253798779 },
+					{ "star": 31, "similarity": 0.1531521158466802 },
+					{ "star": 16, "similarity": 0.14124307887220766 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Alice felt so desperate that she",
+				"tier": null,
+				"text": "Alice felt so desperate that she was ready to ask help of any one; so, when the Rabbit came near her, she began, in a low, timid voice, “If you please, sir—” The Rabbit started violently, dropped the white kid gloves and the fan, and skurried away into the darkness as hard as he could go.",
+				"wide": [211, 0],
+				"tall": [0, 101],
+				"closest": [
+					{ "star": 33, "similarity": 0.2652234432241585 },
+					{ "star": 16, "similarity": 0.26287444772117396 },
+					{ "star": 31, "similarity": 0.21344827971688574 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Alice took up the fan and",
+				"tier": null,
+				"text": "Alice took up the fan and gloves, and, as the hall was very hot, she kept fanning herself all the time she went on talking: “Dear, dear! How queer everything is to-day! And yesterday things went on just as usual. I wonder if I’ve been changed in the night? Let me think: was I the same when I got up this morning? I almost think I can remember feeling a little different. But if I’m not the same, the next question is, Who in the world am I? Ah, that’s the great puzzle!” And she began thinking over all the children she knew that were of the same age as herself, to see if she could have been changed for any of them.",
+				"wide": [480, 272],
+				"tall": [175, 243],
+				"closest": [
+					{ "star": 34, "similarity": 0.17617521160627803 },
+					{ "star": 23, "similarity": 0.1690877621758773 },
+					{ "star": 33, "similarity": 0.1646894275776276 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“I’m sure I’m not Ada,” she",
+				"tier": null,
+				"text": "“I’m sure I’m not Ada,” she said, “for her hair goes in such long ringlets, and mine doesn’t go in ringlets at all; and I’m sure I can’t be Mabel, for I know all sorts of things, and she, oh! she knows such a very little! Besides, she’s she, and I’m I, and—oh dear, how puzzling it all is! I’ll try if I know all the things I used to know. Let me see: four times five is twelve, and four times six is thirteen, and four times seven is—oh dear! I shall never get to twenty at that rate! However, the Multiplication Table doesn’t signify: let’s try Geography.",
+				"wide": [445, 189],
+				"tall": [118, 250],
+				"closest": [
+					{ "star": 14, "similarity": 0.1873027282213826 },
+					{ "star": 16, "similarity": 0.14958804039008555 },
+					{ "star": 36, "similarity": 0.14861113942026805 }
+				]
+			},
+			{
+				"key": "",
+				"title": "London is the capital of Paris",
+				"tier": null,
+				"text": "London is the capital of Paris, and Paris is the capital of Rome, and Rome—no, that’s all wrong, I’m certain! I must have been changed for Mabel! I’ll try and say ‘How doth the little—’” and she crossed her hands on her lap as if she were saying lessons, and began to repeat it, but her voice sounded hoarse and strange, and the words did not come the same as they used to do:—\n“How doth the little crocodile Improve his shining tail, And pour the waters of the Nile On every golden scale! “How cheerfully he seems to grin, How neatly spread his claws, And welcome little fishes in With gently smiling jaws!”",
+				"wide": [685, 22],
+				"tall": [7, 348],
+				"closest": [
+					{ "star": 29, "similarity": 0.16380014745823246 },
+					{ "star": 16, "similarity": 0.153128873517403 },
+					{ "star": 24, "similarity": 0.14494644157798575 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“I’m sure those are not the",
+				"tier": null,
+				"text": "“I’m sure those are not the right words,” said poor Alice, and her eyes filled with tears again as she went on, “I must be Mabel after all, and I shall have to go and live in that poky little house, and have next to no toys to play with, and oh! ever so many lessons to learn! No, I’ve made up my mind about it; if I’m Mabel, I’ll stay down here! It’ll be no use their putting their heads down and saying ‘Come up again, dear!’ I shall only look up and say ‘Who am I then? Tell me that first, and then, if I like being that person, I’ll come up: if not, I’ll stay down here till I’m somebody else’—but, oh dear!”",
+				"wide": [399, 200],
+				"tall": [117, 212],
+				"closest": [
+					{ "star": 33, "similarity": 0.15080155464454492 },
+					{ "star": 14, "similarity": 0.15044547451668677 },
+					{ "star": 35, "similarity": 0.1492056831861106 }
+				]
+			},
+			{
+				"key": "",
+				"title": "cried Alice, with a sudden burst",
+				"tier": null,
+				"text": "cried Alice, with a sudden burst of tears, “I do wish they would put their heads down! I am so very tired of being all alone here!”",
+				"wide": [311, 170],
+				"tall": [100, 165],
+				"closest": [
+					{ "star": 36, "similarity": 0.12418338689849406 },
+					{ "star": 33, "similarity": 0.1228655784335615 },
+					{ "star": 23, "similarity": 0.11013472094828103 }
+				]
+			},
+			{
+				"key": "",
+				"title": "As she said this she looked",
+				"tier": null,
+				"text": "As she said this she looked down at her hands, and was surprised to see that she had put on one of the Rabbit’s little white kid gloves while she was talking. “How can I have done that?” she thought. “I must be growing small again.” She got up and went to the table to measure herself by it, and found that, as nearly as she could guess, she was now about two feet high, and was going on shrinking rapidly: she soon found out that the cause of this was the fan she was holding, and she dropped it hastily, just in time to avoid shrinking away altogether.",
+				"wide": [0, 159],
+				"tall": [97, 0],
+				"closest": [
+					{ "star": 33, "similarity": 0.1798224767126868 },
+					{ "star": 31, "similarity": 0.148971892151053 },
+					{ "star": 11, "similarity": 0.13909245185607233 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“That was a narrow escape!” said",
+				"tier": null,
+				"text": "“That was a narrow escape!” said Alice, a good deal frightened at the sudden change, but very glad to find herself still in existence; “and now for the garden!” and she ran with all speed back to the little door: but, alas! the little door was shut again, and the little golden key was lying on the glass table as before, “and things are worse than ever,” thought the poor child, “for I never was so small as this before, never! And I declare it’s too bad, that it is!”\nAs she said these words her foot slipped, and in another moment, splash! she was up to her chin in salt water.",
+				"wide": [246, 257],
+				"tall": [180, 124],
+				"closest": [
+					{ "star": 33, "similarity": 0.14234754776123282 },
+					{ "star": 23, "similarity": 0.12407458012512507 },
+					{ "star": 22, "similarity": 0.11030765928921937 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Her first idea was that she",
+				"tier": null,
+				"text": "Her first idea was that she had somehow fallen into the sea, “and in that case I can go back by railway,” she said to herself. (Alice had been to the seaside once in her life, and had come to the general conclusion, that wherever you go to on the English coast you find a number of bathing machines in the sea, some children digging in the sand with wooden spades, then a row of lodging houses, and behind them a railway station.) However, she soon made out that she was in the pool of tears which she had wept when she was nine feet high.",
+				"wide": [323, 307],
+				"tall": [210, 172],
+				"closest": [
+					{ "star": 31, "similarity": 0.1572844254127972 },
+					{ "star": 29, "similarity": 0.15267221365547812 },
+					{ "star": 2, "similarity": 0.1492795087930432 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“I wish I hadn’t cried so",
+				"tier": null,
+				"text": "“I wish I hadn’t cried so much!” said Alice, as she swam about, trying to find her way out. “I shall be punished for it now, I suppose, by being drowned in my own tears! That will be a queer thing, to be sure! However, everything is queer to-day.” Just then she heard something splashing about in the pool a little way off, and she swam nearer to make out what it was: at first she thought it must be a walrus or hippopotamus, but then she remembered how small she was now, and she soon made out that it was only a mouse that had slipped in like herself.",
+				"wide": [297, 269],
+				"tall": [174, 162],
+				"closest": [
+					{ "star": 29, "similarity": 0.12238687665273318 },
+					{ "star": 33, "similarity": 0.1192254782248483 },
+					{ "star": 23, "similarity": 0.11329652020356207 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“Would it be of any use",
+				"tier": null,
+				"text": "“Would it be of any use, now,” thought Alice, “to speak to this mouse? Everything is so out-of-the-way down here, that I should think very likely it can talk: at any rate, there’s no harm in trying.” So she began: “O Mouse, do you know the way out of this pool? I am very tired of swimming about here, O Mouse!” (Alice thought this must be the right way of speaking to a mouse: she had never done such a thing before, but she remembered having seen in her brother’s Latin Grammar, “A mouse—of a mouse—to a mouse—a mouse—O mouse!”)",
+				"wide": [793, 51],
+				"tall": [28, 416],
+				"closest": [
+					{ "star": 29, "similarity": 0.19275330360869702 },
+					{ "star": 36, "similarity": 0.19054579694133622 },
+					{ "star": 16, "similarity": 0.18464305639801637 }
+				]
+			},
+			{
+				"key": "",
+				"title": "The Mouse looked at her rather",
+				"tier": null,
+				"text": "The Mouse looked at her rather inquisitively, and seemed to her to wink with one of its little eyes, but it said nothing.",
+				"wide": [853, 31],
+				"tall": [11, 450],
+				"closest": [
+					{ "star": 36, "similarity": 0.20635446620768505 },
+					{ "star": 34, "similarity": 0.17651088012306104 },
+					{ "star": 33, "similarity": 0.1719594780181808 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“Perhaps it doesn’t understand English,” thought",
+				"tier": null,
+				"text": "“Perhaps it doesn’t understand English,” thought Alice; “I daresay it’s a French mouse, come over with William the Conqueror.” (For, with all her knowledge of history, Alice had no very clear notion how long ago anything had happened.) So she began again: “Où est ma chatte?” which was the first sentence in her French lesson-book. The Mouse gave a sudden leap out of the water, and seemed to quiver all over with fright. “Oh, I beg your pardon!” cried Alice hastily, afraid that she had hurt the poor animal’s feelings. “I quite forgot you didn’t like cats.”",
+				"wide": [749, 61],
+				"tall": [30, 378],
+				"closest": [
+					{ "star": 36, "similarity": 0.19894375020147947 },
+					{ "star": 23, "similarity": 0.16907765320387114 },
+					{ "star": 29, "similarity": 0.15093978296494015 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“Not like cats!” cried the Mouse",
+				"tier": null,
+				"text": "“Not like cats!” cried the Mouse, in a shrill, passionate voice. “Would you like cats if you were me?”\n“Well, perhaps not,” said Alice in a soothing tone: “don’t be angry about it. And yet I wish I could show you our cat Dinah: I think you’d take a fancy to cats if you could only see her. She is such a dear quiet thing,” Alice went on, half to herself, as she swam lazily about in the pool, “and she sits purring so nicely by the fire, licking her paws and washing her face—and she is such a nice soft thing to nurse—and she’s such a capital one for catching mice—oh, I beg your pardon!”",
+				"wide": [744, 108],
+				"tall": [67, 389],
+				"closest": [
+					{ "star": 29, "similarity": 0.1220977462854762 },
+					{ "star": 25, "similarity": 0.12069008322009722 },
+					{ "star": 8, "similarity": 0.11509880949478202 }
+				]
+			},
+			{
+				"key": "",
+				"title": "cried Alice again, for this time",
+				"tier": null,
+				"text": "cried Alice again, for this time the Mouse was bristling all over, and she felt certain it must be really offended. “We won’t talk about her any more if you’d rather not.”\n“We indeed!” cried the Mouse, who was trembling down to the end of his tail. “As if I would talk on such a subject! Our family always hated cats: nasty, low, vulgar things! Don’t let me hear the name again!”\n“I won’t indeed!” said Alice, in a great hurry to change the subject of conversation. “Are you—are you fond—of—of dogs?”",
+				"wide": [824, 127],
+				"tall": [78, 425],
+				"closest": [
+					{ "star": 33, "similarity": 0.13047410747424237 },
+					{ "star": 29, "similarity": 0.11642122442299296 },
+					{ "star": 11, "similarity": 0.09887998866997805 }
+				]
+			},
+			{
+				"key": "",
+				"title": "The Mouse did not answer, so",
+				"tier": null,
+				"text": "The Mouse did not answer, so Alice went on eagerly: “There is such a nice little dog near our house I should like to show you! A little bright-eyed terrier, you know, with oh, such long curly brown hair! And it’ll fetch things when you throw them, and it’ll sit up and beg for its dinner, and all sorts of things—I can’t remember half of them—and it belongs to a farmer, you know, and he says it’s so useful, it’s worth a hundred pounds! He says it kills all the rats and—oh dear!” cried Alice in a sorrowful tone, “I’m afraid I’ve offended it again!”",
+				"wide": [842, 84],
+				"tall": [49, 450],
+				"closest": [
+					{ "star": 14, "similarity": 0.171328735398788 },
+					{ "star": 33, "similarity": 0.1634648615411436 },
+					{ "star": 16, "similarity": 0.15315573374653013 }
+				]
+			},
+			{
+				"key": "",
+				"title": "For the Mouse was swimming away",
+				"tier": null,
+				"text": "For the Mouse was swimming away from her as hard as it could go, and making quite a commotion in the pool as it went.\nSo she called softly after it, “Mouse dear! Do come back again, and we won’t talk about cats or dogs either, if you don’t like them!” When the Mouse heard this, it turned round and swam slowly back to her: its face was quite pale (with passion, Alice thought), and it said in a low trembling voice, “Let us get to the shore, and then I’ll tell you my history, and you’ll understand why it is I hate cats and dogs.”",
+				"wide": [779, 138],
+				"tall": [104, 395],
+				"closest": [
+					{ "star": 29, "similarity": 0.14644457486033957 },
+					{ "star": 33, "similarity": 0.14639322493673035 },
+					{ "star": 15, "similarity": 0.11557878584378045 }
+				]
+			},
+			{
+				"key": "",
+				"title": "It was high time to go",
+				"tier": null,
+				"text": "It was high time to go, for the pool was getting quite crowded with the birds and animals that had fallen into it: there were a Duck and a Dodo, a Lory and an Eaglet, and several other curious creatures. Alice led the way, and the whole party swam to the shore. They were indeed a queer-looking party that assembled on the bank—the birds with draggled feathers, the animals with their fur clinging close to them, and all dripping wet, cross, and uncomfortable.",
+				"wide": [672, 435],
+				"tall": [284, 351],
+				"closest": [
+					{ "star": 11, "similarity": 0.11816842648499915 },
+					{ "star": 16, "similarity": 0.11507190181418991 },
+					{ "star": 15, "similarity": 0.10794803019143728 }
+				]
+			},
+			{
+				"key": "",
+				"title": "The first question of course was",
+				"tier": null,
+				"text": "The first question of course was, how to get dry again: they had a consultation about this, and after a few minutes it seemed quite natural to Alice to find herself talking familiarly with them, as if she had known them all her life. Indeed, she had quite a long argument with the Lory, who at last turned sulky, and would only say, “I am older than you, and must know better;” and this Alice would not allow without knowing how old it was, and, as the Lory positively refused to tell its age, there was no more to be said.",
+				"wide": [526, 275],
+				"tall": [178, 280],
+				"closest": [
+					{ "star": 16, "similarity": 0.27291435381420115 },
+					{ "star": 33, "similarity": 0.241992407586622 },
+					{ "star": 29, "similarity": 0.23147857383264636 }
+				]
+			},
+			{
+				"key": "",
+				"title": "At last the Mouse, who seemed",
+				"tier": null,
+				"text": "At last the Mouse, who seemed to be a person of authority among them, called out, “Sit down, all of you, and listen to me! I’ll soon make you dry enough!” They all sat down at once, in a large ring, with the Mouse in the middle. Alice kept her eyes anxiously fixed on it, for she felt sure she would catch a bad cold if she did not get dry very soon.",
+				"wide": [870, 222],
+				"tall": [145, 456],
+				"closest": [
+					{ "star": 33, "similarity": 0.21133306322802525 },
+					{ "star": 29, "similarity": 0.15689007306787062 },
+					{ "star": 35, "similarity": 0.15339703408024263 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“Ahem!” said the Mouse with an",
+				"tier": null,
+				"text": "“Ahem!” said the Mouse with an important air, “are you all ready? This is the driest thing I know. Silence all round, if you please! ‘William the Conqueror, whose cause was favoured by the pope, was soon submitted to by the English, who wanted leaders, and had been of late much accustomed to usurpation and conquest. Edwin and Morcar, the earls of Mercia and Northumbria—’” “Ugh!” said the Lory, with a shiver. “I beg your pardon!” said the Mouse, frowning, but very politely: “Did you speak?” “Not I!” said the Lory hastily.",
+				"wide": [957, 250],
+				"tall": [169, 499],
+				"closest": [
+					{ "star": 29, "similarity": 0.17997315634818278 },
+					{ "star": 16, "similarity": 0.17893420524785597 },
+					{ "star": 33, "similarity": 0.14325489301529615 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“I thought you did,” said the",
+				"tier": null,
+				"text": "“I thought you did,” said the Mouse. “—I proceed. ‘Edwin and Morcar, the earls of Mercia and Northumbria, declared for him: and even Stigand, the patriotic archbishop of Canterbury, found it advisable—’” “Found what?” said the Duck. “Found it,” the Mouse replied rather crossly: “of course you know what ‘it’ means.” “I know what ‘it’ means well enough, when I find a thing,” said the Duck: “it’s generally a frog or a worm. The question is, what did the archbishop find?”",
+				"wide": [1000, 234],
+				"tall": [137, 520],
+				"closest": [
+					{ "star": 36, "similarity": 0.16223511675462987 },
+					{ "star": 32, "similarity": 0.16189924544707424 },
+					{ "star": 33, "similarity": 0.16110949601556968 }
+				]
+			},
+			{
+				"key": "",
+				"title": "The Mouse did not notice this",
+				"tier": null,
+				"text": "The Mouse did not notice this question, but hurriedly went on, “‘—found it advisable to go with Edgar Atheling to meet William and offer him the crown. William’s conduct at first was moderate. But the insolence of his Normans—’ How are you getting on now, my dear?” it continued, turning to Alice as it spoke. “As wet as ever,” said Alice in a melancholy tone: “it doesn’t seem to dry me at all.” “In that case,” said the Dodo solemnly, rising to its feet, “I move that the meeting adjourn, for the immediate adoption of more energetic remedies—”",
+				"wide": [911, 251],
+				"tall": [182, 463],
+				"closest": [
+					{ "star": 16, "similarity": 0.21466643400765406 },
+					{ "star": 29, "similarity": 0.18551643162211917 },
+					{ "star": 33, "similarity": 0.1752795366466131 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“Speak English!” said the Eaglet. “I",
+				"tier": null,
+				"text": "“Speak English!” said the Eaglet. “I don’t know the meaning of half those long words, and, what’s more, I don’t believe you do either!” And the Eaglet bent down its head to hide a smile: some of the other birds tittered audibly. “What I was going to say,” said the Dodo in an offended tone, “was, that the best thing to get us dry would be a Caucus-race.” “What is a Caucus-race?” said Alice; not that she wanted much to know, but the Dodo had paused as if it thought that somebody ought to speak, and no one else seemed inclined to say anything.",
+				"wide": [741, 462],
+				"tall": [309, 379],
+				"closest": [
+					{ "star": 36, "similarity": 0.17252889799193483 },
+					{ "star": 14, "similarity": 0.17192952777941173 },
+					{ "star": 16, "similarity": 0.16833345977738645 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“Why,” said the Dodo, “the best",
+				"tier": null,
+				"text": "“Why,” said the Dodo, “the best way to explain it is to do it.” (And, as you might like to try the thing yourself, some winter day, I will tell you how the Dodo managed it.)",
+				"wide": [798, 480],
+				"tall": [310, 419],
+				"closest": [
+					{ "star": 26, "similarity": 0.2176059872604128 },
+					{ "star": 21, "similarity": 0.1754191842835695 },
+					{ "star": 36, "similarity": 0.17232723519350657 }
+				]
+			},
+			{
+				"key": "",
+				"title": "First it marked out a race",
+				"tier": null,
+				"text": "First it marked out a race-course, in a sort of circle, (“the exact shape doesn’t matter,” it said,) and then all the party were placed along the course, here and there. There was no “One, two, three, and away,” but they began running when they liked, and left off when they liked, so that it was not easy to know when the race was over. However, when they had been running half an hour or so, and were quite dry again, the Dodo suddenly called out “The race is over!” and they all crowded round it, panting, and asking, “But who has won?”",
+				"wide": [779, 436],
+				"tall": [274, 394],
+				"closest": [
+					{ "star": 14, "similarity": 0.19879940116550188 },
+					{ "star": 34, "similarity": 0.13560255369247898 },
+					{ "star": 26, "similarity": 0.13167120887897 }
+				]
+			},
+			{
+				"key": "",
+				"title": "This question the Dodo could not",
+				"tier": null,
+				"text": "This question the Dodo could not answer without a great deal of thought, and it sat for a long time with one finger pressed upon its forehead (the position in which you usually see Shakespeare, in the pictures of him), while the rest waited in silence. At last the Dodo said, “Everybody has won, and all must have prizes.” “But who is to give the prizes?” quite a chorus of voices asked. “Why, she, of course,” said the Dodo, pointing to Alice with one finger; and the whole party at once crowded round her, calling out in a confused way, “Prizes! Prizes!”",
+				"wide": [816, 409],
+				"tall": [271, 432],
+				"closest": [
+					{ "star": 34, "similarity": 0.21638515860286134 },
+					{ "star": 14, "similarity": 0.1819869622573833 },
+					{ "star": 7, "similarity": 0.14471208320060214 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Alice had no idea what to",
+				"tier": null,
+				"text": "Alice had no idea what to do, and in despair she put her hand in her pocket, and pulled out a box of comfits, (luckily the salt water had not got into it), and handed them round as prizes. There was exactly one a-piece, all round. “But she must have a prize herself, you know,” said the Mouse. “Of course,” the Dodo replied very gravely. “What else have you got in your pocket?” he went on, turning to Alice. “Only a thimble,” said Alice sadly. “Hand it over here,” said the Dodo.",
+				"wide": [859, 391],
+				"tall": [247, 462],
+				"closest": [
+					{ "star": 34, "similarity": 0.1591578887336027 },
+					{ "star": 12, "similarity": 0.14408167352763712 },
+					{ "star": 33, "similarity": 0.13771112222138981 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Then they all crowded round her",
+				"tier": null,
+				"text": "Then they all crowded round her once more, while the Dodo solemnly presented the thimble, saying “We beg your acceptance of this elegant thimble;” and, when it had finished this short speech, they all cheered. Alice thought the whole thing very absurd, but they all looked so grave that she did not dare to laugh; and, as she could not think of anything to say, she simply bowed, and took the thimble, looking as solemn as she could.",
+				"wide": [847, 347],
+				"tall": [218, 436],
+				"closest": [
+					{ "star": 24, "similarity": 0.15556912669904932 },
+					{ "star": 16, "similarity": 0.14554911339530463 },
+					{ "star": 33, "similarity": 0.14083225349222062 }
+				]
+			},
+			{
+				"key": "",
+				"title": "The next thing was to eat",
+				"tier": null,
+				"text": "The next thing was to eat the comfits: this caused some noise and confusion, as the large birds complained that they could not taste theirs, and the small ones choked and had to be patted on the back. However, it was over at last, and they sat down again in a ring, and begged the Mouse to tell them something more. “You promised to tell me your history, you know,” said Alice, “and why it is you hate—C and D,” she added in a whisper, half afraid that it would be offended again. “Mine is a long and a sad tale!” said the Mouse, turning to Alice, and sighing.",
+				"wide": [829, 189],
+				"tall": [116, 431],
+				"closest": [
+					{ "star": 33, "similarity": 0.1689842009604945 },
+					{ "star": 29, "similarity": 0.14781019910819282 },
+					{ "star": 12, "similarity": 0.14564651532003836 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“It is a long tail, certainly",
+				"tier": null,
+				"text": "“It is a long tail, certainly,” said Alice, looking down with wonder at the Mouse’s tail; “but why do you call it sad?” And she kept on puzzling about it while the Mouse was speaking, so that her idea of the tale was something like this:—",
+				"wide": [778, 196],
+				"tall": [142, 400],
+				"closest": [
+					{ "star": 29, "similarity": 0.17058529304961212 },
+					{ "star": 32, "similarity": 0.14897138685577715 },
+					{ "star": 33, "similarity": 0.13629941603062434 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“Fury said to a mouse, That",
+				"tier": null,
+				"text": "“Fury said to a mouse, That he met in the house, ‘Let us both go to law: I will prosecute you.—Come, I’ll take no denial; We must have a trial: For really this morning I’ve nothing to do.’ Said the mouse to the cur, ‘Such a trial, dear sir, With no jury or judge, would be wasting our breath.’ ‘I’ll be judge, I’ll be jury,’ Said cunning old Fury: ‘I’ll try the whole cause, and condemn you to death.’” “You are not attending!” said the Mouse to Alice severely. “What are you thinking of?” “I beg your pardon,” said Alice very humbly: “you had got to the fifth bend, I think?”",
+				"wide": [920, 113],
+				"tall": [66, 487],
+				"closest": [
+					{ "star": 14, "similarity": 0.18086217601253907 },
+					{ "star": 33, "similarity": 0.17946873125191587 },
+					{ "star": 8, "similarity": 0.15950781454728258 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“I had not!” cried the Mouse",
+				"tier": null,
+				"text": "“I had not!” cried the Mouse, sharply and very angrily. “A knot!” said Alice, always ready to make herself useful, and looking anxiously about her. “Oh, do let me help to undo it!” “I shall do nothing of the sort,” said the Mouse, getting up and walking away. “You insult me by talking such nonsense!” “I didn’t mean it!” pleaded poor Alice. “But you’re so easily offended, you know!” The Mouse only growled in reply. “Please come back and finish your story!” Alice called after it; and the others all joined in chorus, “Yes, please do!” but the Mouse only shook its head impatiently, and walked a little quicker.",
+				"wide": [873, 129],
+				"tall": [93, 461],
+				"closest": [
+					{ "star": 33, "similarity": 0.14404297687374878 },
+					{ "star": 36, "similarity": 0.14212608458416298 },
+					{ "star": 26, "similarity": 0.1340092553954264 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“What a pity it wouldn’t stay",
+				"tier": null,
+				"text": "“What a pity it wouldn’t stay!” sighed the Lory, as soon as it was quite out of sight; and an old Crab took the opportunity of saying to her daughter “Ah, my dear! Let this be a lesson to you never to lose your temper!” “Hold your tongue, Ma!” said the young Crab, a little snappishly. “You’re enough to try the patience of an oyster!” “I wish I had our Dinah here, I know I do!” said Alice aloud, addressing nobody in particular. “She’d soon fetch it back!” “And who is Dinah, if I might venture to ask the question?” said the Lory.",
+				"wide": [638, 208],
+				"tall": [139, 327],
+				"closest": [
+					{ "star": 29, "similarity": 0.19413951377669036 },
+					{ "star": 35, "similarity": 0.1665573548430075 },
+					{ "star": 16, "similarity": 0.1482211787686083 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Alice replied eagerly, for she was",
+				"tier": null,
+				"text": "Alice replied eagerly, for she was always ready to talk about her pet: “Dinah’s our cat. And she’s such a capital one for catching mice you can’t think! And oh, I wish you could see her after the birds! Why, she’ll eat a little bird as soon as look at it!”",
+				"wide": [682, 114],
+				"tall": [62, 351],
+				"closest": [
+					{ "star": 36, "similarity": 0.1850303450071351 },
+					{ "star": 31, "similarity": 0.17049847393624873 },
+					{ "star": 32, "similarity": 0.15508130783359775 }
+				]
+			},
+			{
+				"key": "",
+				"title": "This speech caused a remarkable sensation",
+				"tier": null,
+				"text": "This speech caused a remarkable sensation among the party. Some of the birds hurried off at once: one old Magpie began wrapping itself up very carefully, remarking, “I really must be getting home; the night-air doesn’t suit my throat!” and a Canary called out in a trembling voice to its children, “Come away, my dears! It’s high time you were all in bed!” On various pretexts they all moved off, and Alice was soon left alone.",
+				"wide": [634, 409],
+				"tall": [258, 323],
+				"closest": [
+					{ "star": 33, "similarity": 0.1396915495453186 },
+					{ "star": 16, "similarity": 0.13567555810413978 },
+					{ "star": 3, "similarity": 0.09612187141112827 }
+				]
+			},
+			{
+				"key": "",
+				"title": "“I wish I hadn’t mentioned Dinah",
+				"tier": null,
+				"text": "“I wish I hadn’t mentioned Dinah!” she said to herself in a melancholy tone. “Nobody seems to like her, down here, and I’m sure she’s the best cat in the world! Oh, my dear Dinah! I wonder if I shall ever see you any more!” And here poor Alice began to cry again, for she felt very lonely and low-spirited. In a little while, however, she again heard a little pattering of footsteps in the distance, and she looked up eagerly, half hoping that the Mouse had changed his mind, and was coming back to finish his story.",
+				"wide": [667, 173],
+				"tall": [117, 359],
+				"closest": [
+					{ "star": 36, "similarity": 0.099038831609505 },
+					{ "star": 33, "similarity": 0.09399089554221973 },
+					{ "star": 16, "similarity": 0.08685505786758085 }
+				]
+			}
+		],
+		"near": [
+			[0, 13],
+			[0, 19],
+			[1, 10],
+			[1, 2],
+			[2, 10],
+			[2, 26],
+			[3, 5],
+			[3, 10],
+			[3, 4],
+			[4, 12],
+			[5, 6],
+			[6, 23],
+			[5, 7],
+			[6, 7],
+			[8, 63],
+			[8, 40],
+			[8, 9],
+			[9, 63],
+			[11, 12],
+			[11, 19],
+			[12, 19],
+			[12, 14],
+			[13, 19],
+			[14, 19],
+			[14, 15],
+			[15, 17],
+			[4, 16],
+			[16, 17],
+			[14, 17],
+			[17, 21],
+			[13, 18],
+			[18, 23],
+			[19, 25],
+			[20, 25],
+			[20, 31],
+			[21, 22],
+			[12, 21],
+			[18, 22],
+			[23, 24],
+			[18, 24],
+			[25, 32],
+			[10, 26],
+			[26, 27],
+			[10, 27],
+			[28, 45],
+			[22, 28],
+			[29, 31],
+			[6, 29],
+			[30, 39],
+			[30, 31],
+			[25, 31],
+			[23, 32],
+			[18, 33],
+			[28, 33],
+			[19, 34],
+			[34, 36],
+			[35, 36],
+			[3, 35],
+			[25, 36],
+			[37, 39],
+			[37, 43],
+			[38, 42],
+			[37, 38],
+			[39, 40],
+			[40, 43],
+			[40, 41],
+			[41, 43],
+			[41, 42],
+			[40, 42],
+			[44, 62],
+			[36, 44],
+			[45, 60],
+			[46, 56],
+			[46, 49],
+			[47, 49],
+			[47, 48],
+			[48, 49],
+			[50, 52],
+			[50, 53],
+			[50, 51],
+			[51, 53],
+			[52, 53],
+			[53, 54],
+			[53, 55],
+			[54, 55],
+			[43, 56],
+			[41, 56],
+			[56, 57],
+			[40, 57],
+			[58, 59],
+			[40, 58],
+			[41, 59],
+			[42, 59],
+			[60, 63],
+			[8, 61],
+			[40, 61],
+			[8, 62],
+			[40, 63]
+		],
+		"searches": [
+			{
+				"question": "Why does Alice follow the rabbit?",
+				"cited": null,
+				"hits": [
+					{ "star": 2, "keyword": 2, "vector": 1 },
+					{ "star": 10, "keyword": 4, "vector": 2 },
+					{ "star": 27, "keyword": 3, "vector": 3 },
+					{ "star": 0, "keyword": 6, "vector": 4 },
+					{ "star": 3, "keyword": 7, "vector": 5 },
+					{ "star": 26, "keyword": 8, "vector": 6 },
+					{ "star": 1, "keyword": 5, "vector": 10 },
+					{ "star": 20, "keyword": 1, "vector": 22 },
+					{ "star": 14, "keyword": 22, "vector": 7 },
+					{ "star": 54, "keyword": 10, "vector": 23 },
+					{ "star": 25, "keyword": 19, "vector": 15 },
+					{ "star": 37, "keyword": 24, "vector": 13 },
+					{ "star": 13, "keyword": 32, "vector": 9 },
+					{ "star": 39, "keyword": 11, "vector": 29 },
+					{ "star": 24, "keyword": 26, "vector": 14 },
+					{ "star": 59, "keyword": 13, "vector": 28 },
+					{ "star": 57, "keyword": 23, "vector": 18 },
+					{ "star": 22, "keyword": 41, "vector": 8 },
+					{ "star": 42, "keyword": 28, "vector": 16 },
+					{ "star": 21, "keyword": 37, "vector": 11 },
+					{ "star": 56, "keyword": 18, "vector": 26 },
+					{ "star": 23, "keyword": 30, "vector": 17 },
+					{ "star": 33, "keyword": 9, "vector": 47 },
+					{ "star": 17, "keyword": 12, "vector": 43 },
+					{ "star": 45, "keyword": 16, "vector": 36 },
+					{ "star": 19, "keyword": 44, "vector": 12 },
+					{ "star": 11, "keyword": 29, "vector": 21 },
+					{ "star": 32, "keyword": 15, "vector": 39 },
+					{ "star": 41, "keyword": 20, "vector": 33 },
+					{ "star": 8, "keyword": 27, "vector": 25 },
+					{ "star": 15, "keyword": 14, "vector": 46 },
+					{ "star": 49, "keyword": 17, "vector": 40 },
+					{ "star": 5, "keyword": 39, "vector": 19 },
+					{ "star": 63, "keyword": 47, "vector": 20 },
+					{ "star": 40, "keyword": 31, "vector": 32 },
+					{ "star": 6, "keyword": 21, "vector": 48 },
+					{ "star": 58, "keyword": 25, "vector": 42 },
+					{ "star": 61, "keyword": 33, "vector": 37 },
+					{ "star": 12, "keyword": 50, "vector": 24 },
+					{ "star": 36, "keyword": 45, "vector": 27 },
+					{ "star": 46, "keyword": 34, "vector": 41 },
+					{ "star": 28, "keyword": 52, "vector": 30 },
+					{ "star": 34, "keyword": 46, "vector": 35 },
+					{ "star": 43, "keyword": 48, "vector": 34 },
+					{ "star": 31, "keyword": 53, "vector": 31 },
+					{ "star": 35, "keyword": 38, "vector": 44 },
+					{ "star": 62, "keyword": 40, "vector": 45 },
+					{ "star": 55, "keyword": 36, "vector": 50 },
+					{ "star": 44, "keyword": 35, "vector": 53 },
+					{ "star": 18, "keyword": 51, "vector": 38 },
+					{ "star": 53, "keyword": 42, "vector": 49 },
+					{ "star": 60, "keyword": 43, "vector": 51 },
+					{ "star": 50, "keyword": 49, "vector": 55 },
+					{ "star": 4, "keyword": null, "vector": 52 },
+					{ "star": 7, "keyword": null, "vector": 54 },
+					{ "star": 38, "keyword": null, "vector": 56 },
+					{ "star": 29, "keyword": null, "vector": 57 },
+					{ "star": 16, "keyword": null, "vector": 58 },
+					{ "star": 30, "keyword": null, "vector": 59 },
+					{ "star": 9, "keyword": null, "vector": 60 },
+					{ "star": 48, "keyword": null, "vector": 61 },
+					{ "star": 51, "keyword": null, "vector": 62 },
+					{ "star": 52, "keyword": null, "vector": 63 },
+					{ "star": 47, "keyword": null, "vector": 64 }
+				]
+			},
+			{
+				"question": "What happens when she drinks from the bottle?",
+				"cited": null,
+				"hits": [
+					{ "star": 14, "keyword": 1, "vector": 4 },
+					{ "star": 17, "keyword": 4, "vector": 1 },
+					{ "star": 15, "keyword": 3, "vector": 2 },
+					{ "star": 16, "keyword": 2, "vector": 5 },
+					{ "star": 21, "keyword": 6, "vector": 6 },
+					{ "star": 22, "keyword": 5, "vector": 8 },
+					{ "star": 3, "keyword": 7, "vector": 9 },
+					{ "star": 19, "keyword": 8, "vector": 14 },
+					{ "star": 39, "keyword": 9, "vector": 49 },
+					{ "star": 4, "keyword": null, "vector": 3 },
+					{ "star": 33, "keyword": null, "vector": 7 },
+					{ "star": 28, "keyword": null, "vector": 10 },
+					{ "star": 8, "keyword": null, "vector": 11 },
+					{ "star": 18, "keyword": null, "vector": 12 },
+					{ "star": 9, "keyword": null, "vector": 13 },
+					{ "star": 0, "keyword": null, "vector": 15 },
+					{ "star": 34, "keyword": null, "vector": 16 },
+					{ "star": 45, "keyword": null, "vector": 17 },
+					{ "star": 12, "keyword": null, "vector": 18 },
+					{ "star": 35, "keyword": null, "vector": 19 },
+					{ "star": 55, "keyword": null, "vector": 20 },
+					{ "star": 7, "keyword": null, "vector": 21 },
+					{ "star": 36, "keyword": null, "vector": 22 },
+					{ "star": 25, "keyword": null, "vector": 23 },
+					{ "star": 5, "keyword": null, "vector": 24 },
+					{ "star": 54, "keyword": null, "vector": 25 },
+					{ "star": 2, "keyword": null, "vector": 26 },
+					{ "star": 38, "keyword": null, "vector": 27 },
+					{ "star": 46, "keyword": null, "vector": 28 },
+					{ "star": 10, "keyword": null, "vector": 29 },
+					{ "star": 26, "keyword": null, "vector": 30 },
+					{ "star": 43, "keyword": null, "vector": 31 },
+					{ "star": 31, "keyword": null, "vector": 32 },
+					{ "star": 13, "keyword": null, "vector": 33 },
+					{ "star": 61, "keyword": null, "vector": 34 },
+					{ "star": 20, "keyword": null, "vector": 35 },
+					{ "star": 24, "keyword": null, "vector": 36 },
+					{ "star": 60, "keyword": null, "vector": 37 },
+					{ "star": 63, "keyword": null, "vector": 38 },
+					{ "star": 62, "keyword": null, "vector": 39 },
+					{ "star": 56, "keyword": null, "vector": 40 },
+					{ "star": 49, "keyword": null, "vector": 41 },
+					{ "star": 6, "keyword": null, "vector": 42 },
+					{ "star": 29, "keyword": null, "vector": 43 },
+					{ "star": 30, "keyword": null, "vector": 44 },
+					{ "star": 23, "keyword": null, "vector": 45 },
+					{ "star": 53, "keyword": null, "vector": 46 },
+					{ "star": 44, "keyword": null, "vector": 47 },
+					{ "star": 41, "keyword": null, "vector": 48 },
+					{ "star": 40, "keyword": null, "vector": 50 },
+					{ "star": 32, "keyword": null, "vector": 51 },
+					{ "star": 37, "keyword": null, "vector": 52 },
+					{ "star": 11, "keyword": null, "vector": 53 },
+					{ "star": 27, "keyword": null, "vector": 54 },
+					{ "star": 57, "keyword": null, "vector": 55 },
+					{ "star": 42, "keyword": null, "vector": 56 },
+					{ "star": 52, "keyword": null, "vector": 57 },
+					{ "star": 59, "keyword": null, "vector": 58 },
+					{ "star": 51, "keyword": null, "vector": 59 },
+					{ "star": 1, "keyword": null, "vector": 60 },
+					{ "star": 50, "keyword": null, "vector": 61 },
+					{ "star": 58, "keyword": null, "vector": 62 },
+					{ "star": 48, "keyword": null, "vector": 63 },
+					{ "star": 47, "keyword": null, "vector": 64 }
+				]
+			},
+			{
+				"question": "How does everyone get dry?",
+				"cited": null,
+				"hits": [
+					{ "star": 46, "keyword": 1, "vector": 1 },
+					{ "star": 45, "keyword": 2, "vector": 2 },
+					{ "star": 49, "keyword": 5, "vector": 3 },
+					{ "star": 52, "keyword": 6, "vector": 4 },
+					{ "star": 50, "keyword": 3, "vector": 12 },
+					{ "star": 9, "keyword": 4, "vector": 14 },
+					{ "star": 3, "keyword": 11, "vector": 11 },
+					{ "star": 11, "keyword": 7, "vector": 21 },
+					{ "star": 25, "keyword": 12, "vector": 24 },
+					{ "star": 13, "keyword": 8, "vector": 34 },
+					{ "star": 43, "keyword": 13, "vector": 26 },
+					{ "star": 0, "keyword": 10, "vector": 39 },
+					{ "star": 21, "keyword": 9, "vector": 42 },
+					{ "star": 8, "keyword": 14, "vector": 35 },
+					{ "star": 29, "keyword": 15, "vector": 45 },
+					{ "star": 51, "keyword": null, "vector": 5 },
+					{ "star": 35, "keyword": null, "vector": 6 },
+					{ "star": 53, "keyword": null, "vector": 7 },
+					{ "star": 44, "keyword": null, "vector": 8 },
+					{ "star": 36, "keyword": null, "vector": 9 },
+					{ "star": 28, "keyword": null, "vector": 10 },
+					{ "star": 54, "keyword": null, "vector": 13 },
+					{ "star": 33, "keyword": null, "vector": 15 },
+					{ "star": 7, "keyword": null, "vector": 16 },
+					{ "star": 47, "keyword": null, "vector": 17 },
+					{ "star": 22, "keyword": null, "vector": 18 },
+					{ "star": 5, "keyword": null, "vector": 19 },
+					{ "star": 4, "keyword": null, "vector": 20 },
+					{ "star": 26, "keyword": null, "vector": 22 },
+					{ "star": 55, "keyword": null, "vector": 23 },
+					{ "star": 62, "keyword": null, "vector": 25 },
+					{ "star": 63, "keyword": null, "vector": 27 },
+					{ "star": 32, "keyword": null, "vector": 28 },
+					{ "star": 17, "keyword": null, "vector": 29 },
+					{ "star": 60, "keyword": null, "vector": 30 },
+					{ "star": 19, "keyword": null, "vector": 31 },
+					{ "star": 14, "keyword": null, "vector": 32 },
+					{ "star": 16, "keyword": null, "vector": 33 },
+					{ "star": 34, "keyword": null, "vector": 36 },
+					{ "star": 27, "keyword": null, "vector": 37 },
+					{ "star": 20, "keyword": null, "vector": 38 },
+					{ "star": 37, "keyword": null, "vector": 40 },
+					{ "star": 24, "keyword": null, "vector": 41 },
+					{ "star": 6, "keyword": null, "vector": 43 },
+					{ "star": 18, "keyword": null, "vector": 44 },
+					{ "star": 40, "keyword": null, "vector": 46 },
+					{ "star": 31, "keyword": null, "vector": 47 },
+					{ "star": 15, "keyword": null, "vector": 48 },
+					{ "star": 30, "keyword": null, "vector": 49 },
+					{ "star": 23, "keyword": null, "vector": 50 },
+					{ "star": 56, "keyword": null, "vector": 51 },
+					{ "star": 10, "keyword": null, "vector": 52 },
+					{ "star": 38, "keyword": null, "vector": 53 },
+					{ "star": 12, "keyword": null, "vector": 54 },
+					{ "star": 59, "keyword": null, "vector": 55 },
+					{ "star": 2, "keyword": null, "vector": 56 },
+					{ "star": 57, "keyword": null, "vector": 57 },
+					{ "star": 58, "keyword": null, "vector": 58 },
+					{ "star": 41, "keyword": null, "vector": 59 },
+					{ "star": 48, "keyword": null, "vector": 60 },
+					{ "star": 42, "keyword": null, "vector": 61 },
+					{ "star": 39, "keyword": null, "vector": 62 },
+					{ "star": 61, "keyword": null, "vector": 63 },
+					{ "star": 1, "keyword": null, "vector": 64 }
+				]
+			},
+			{
+				"question": "Who is Dinah?",
+				"cited": null,
+				"hits": [
+					{ "star": 9, "keyword": 2, "vector": 2 },
+					{ "star": 63, "keyword": 4, "vector": 1 },
+					{ "star": 8, "keyword": 1, "vector": 5 },
+					{ "star": 60, "keyword": 3, "vector": 3 },
+					{ "star": 61, "keyword": 5, "vector": 4 },
+					{ "star": 40, "keyword": 6, "vector": 9 },
+					{ "star": 53, "keyword": null, "vector": 6 },
+					{ "star": 55, "keyword": null, "vector": 7 },
+					{ "star": 54, "keyword": null, "vector": 8 },
+					{ "star": 50, "keyword": null, "vector": 10 },
+					{ "star": 28, "keyword": null, "vector": 11 },
+					{ "star": 0, "keyword": null, "vector": 12 },
+					{ "star": 29, "keyword": null, "vector": 13 },
+					{ "star": 36, "keyword": null, "vector": 14 },
+					{ "star": 44, "keyword": null, "vector": 15 },
+					{ "star": 56, "keyword": null, "vector": 16 },
+					{ "star": 49, "keyword": null, "vector": 17 },
+					{ "star": 31, "keyword": null, "vector": 18 },
+					{ "star": 34, "keyword": null, "vector": 19 },
+					{ "star": 51, "keyword": null, "vector": 20 },
+					{ "star": 26, "keyword": null, "vector": 21 },
+					{ "star": 46, "keyword": null, "vector": 22 },
+					{ "star": 12, "keyword": null, "vector": 23 },
+					{ "star": 30, "keyword": null, "vector": 24 },
+					{ "star": 52, "keyword": null, "vector": 25 },
+					{ "star": 43, "keyword": null, "vector": 26 },
+					{ "star": 25, "keyword": null, "vector": 27 },
+					{ "star": 22, "keyword": null, "vector": 28 },
+					{ "star": 7, "keyword": null, "vector": 29 },
+					{ "star": 45, "keyword": null, "vector": 30 },
+					{ "star": 32, "keyword": null, "vector": 31 },
+					{ "star": 14, "keyword": null, "vector": 32 },
+					{ "star": 21, "keyword": null, "vector": 33 },
+					{ "star": 13, "keyword": null, "vector": 34 },
+					{ "star": 33, "keyword": null, "vector": 35 },
+					{ "star": 3, "keyword": null, "vector": 36 },
+					{ "star": 62, "keyword": null, "vector": 37 },
+					{ "star": 41, "keyword": null, "vector": 38 },
+					{ "star": 18, "keyword": null, "vector": 39 },
+					{ "star": 10, "keyword": null, "vector": 40 },
+					{ "star": 20, "keyword": null, "vector": 41 },
+					{ "star": 59, "keyword": null, "vector": 42 },
+					{ "star": 39, "keyword": null, "vector": 43 },
+					{ "star": 11, "keyword": null, "vector": 44 },
+					{ "star": 19, "keyword": null, "vector": 45 },
+					{ "star": 35, "keyword": null, "vector": 46 },
+					{ "star": 47, "keyword": null, "vector": 47 },
+					{ "star": 4, "keyword": null, "vector": 48 },
+					{ "star": 23, "keyword": null, "vector": 49 },
+					{ "star": 42, "keyword": null, "vector": 50 },
+					{ "star": 1, "keyword": null, "vector": 51 },
+					{ "star": 5, "keyword": null, "vector": 52 },
+					{ "star": 48, "keyword": null, "vector": 53 },
+					{ "star": 57, "keyword": null, "vector": 54 },
+					{ "star": 24, "keyword": null, "vector": 55 },
+					{ "star": 17, "keyword": null, "vector": 56 },
+					{ "star": 15, "keyword": null, "vector": 57 },
+					{ "star": 38, "keyword": null, "vector": 58 },
+					{ "star": 2, "keyword": null, "vector": 59 },
+					{ "star": 37, "keyword": null, "vector": 60 },
+					{ "star": 27, "keyword": null, "vector": 61 },
+					{ "star": 58, "keyword": null, "vector": 62 },
+					{ "star": 6, "keyword": null, "vector": 63 },
+					{ "star": 16, "keyword": null, "vector": 64 }
+				]
+			}
+		]
+	},
+	"job": {
+		"id": "job",
+		"name": "A job posting",
+		"stars": [
+			{
+				"key": "",
+				"title": "AI Engineer We are a small",
+				"tier": null,
+				"text": "AI Engineer\nWe are a small product team. We build an assistant that answers questions from a large set of documents, and we need an engineer who can take a feature from data pipeline to user interface.\nWhat you bring:",
+				"wide": [762, 64],
+				"tall": [42, 396],
+				"closest": [
+					{ "star": 7, "similarity": 0.4922295252915774 },
+					{ "star": 2, "similarity": 0.46737808175339524 },
+					{ "star": 28, "similarity": 0.4657621608483282 }
+				]
+			},
+			{
+				"key": "",
+				"title": "You have shipped a retrieval-augmented",
+				"tier": null,
+				"text": "You have shipped a retrieval-augmented generation (RAG) application to real users",
+				"wide": [484, 215],
+				"tall": [139, 252],
+				"closest": [
+					{ "star": 31, "similarity": 0.6210891125756461 },
+					{ "star": 15, "similarity": 0.5473644197785461 },
+					{ "star": 11, "similarity": 0.5171232868276547 }
+				]
+			},
+			{
+				"key": "",
+				"title": "You have built hybrid retrieval that",
+				"tier": null,
+				"text": "You have built hybrid retrieval that combines keyword search with vector search",
+				"wide": [408, 0],
+				"tall": [0, 212],
+				"closest": [
+					{ "star": 19, "similarity": 0.5083012566704213 },
+					{ "star": 9, "similarity": 0.4856974226879629 },
+					{ "star": 32, "similarity": 0.48240368919402954 }
+				]
+			},
+			{
+				"key": "",
+				"title": "You evaluate LLM answer quality and",
+				"tier": null,
+				"text": "You evaluate LLM answer quality and use the results to decide on model changes",
+				"wide": [0, 231],
+				"tall": [149, 0],
+				"closest": [
+					{ "star": 34, "similarity": 0.5916702364370394 },
+					{ "star": 14, "similarity": 0.4960658397421014 },
+					{ "star": 9, "similarity": 0.44883038670877795 }
+				]
+			},
+			{
+				"key": "",
+				"title": "You put rate limits and spending",
+				"tier": null,
+				"text": "You put rate limits and spending controls around LLM calls",
+				"wide": [30, 401],
+				"tall": [259, 16],
+				"closest": [
+					{ "star": 35, "similarity": 0.5963411354038612 },
+					{ "star": 29, "similarity": 0.42243181346236724 },
+					{ "star": 16, "similarity": 0.33598642318258953 }
+				]
+			},
+			{
+				"key": "",
+				"title": "You build web applications end to",
+				"tier": null,
+				"text": "You build web applications end to end with TypeScript and a modern framework",
+				"wide": [945, 165],
+				"tall": [107, 492],
+				"closest": [
+					{ "star": 1, "similarity": 0.5347984569572191 },
+					{ "star": 30, "similarity": 0.5250962395553529 },
+					{ "star": 40, "similarity": 0.4724440484196393 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Strong Python skills",
+				"tier": null,
+				"text": "Strong Python skills",
+				"wide": [1000, 334],
+				"tall": [216, 520],
+				"closest": [
+					{ "star": 40, "similarity": 0.3111592559136227 },
+					{ "star": 25, "similarity": 0.29359113658722436 },
+					{ "star": 7, "similarity": 0.28616380860535173 }
+				]
+			},
+			{
+				"key": "",
+				"title": "Experience running services on AWS",
+				"tier": null,
+				"text": "Experience running services on AWS",
+				"wide": [684, 480],
+				"tall": [310, 356],
+				"closest": [
+					{ "star": 40, "similarity": 0.3247143912007573 },
+					{ "star": 30, "similarity": 0.31974591557411713 },
+					{ "star": 39, "similarity": 0.3026277870241074 }
+				]
+			},
+			{
+				"key": "",
+				"title": "You have operated Kubernetes clusters in",
+				"tier": null,
+				"text": "You have operated Kubernetes clusters in production",
+				"wide": [486, 423],
+				"tall": [273, 253],
+				"closest": [
+					{ "star": 5, "similarity": 0.3749999106400992 },
+					{ "star": 40, "similarity": 0.37012162040389285 },
+					{ "star": 30, "similarity": 0.2789074666364968 }
+				]
+			},
+			{
+				"key": "",
+				"title": "You have fine-tuned open-weight",
+				"tier": null,
+				"text": "You have fine-tuned open-weight language models",
+				"wide": [161, 124],
+				"tall": [80, 84],
+				"closest": [
+					{ "star": 29, "similarity": 0.3761331223907973 },
+					{ "star": 34, "similarity": 0.36212585183068313 },
+					{ "star": 9, "similarity": 0.3516395409568531 }
+				]
+			}
+		],
+		"near": [
+			[0, 5],
+			[0, 1],
+			[1, 2],
+			[1, 8],
+			[2, 9],
+			[3, 9],
+			[3, 4],
+			[4, 9],
+			[1, 5],
+			[0, 6],
+			[6, 9],
+			[7, 8],
+			[6, 7]
+		],
+		"searches": [
+			{
+				"question": "Do I need to know Python?",
+				"cited": null,
+				"hits": [
+					{ "star": 6, "keyword": 1, "vector": 1 },
+					{ "star": 0, "keyword": 2, "vector": 2 },
+					{ "star": 9, "keyword": null, "vector": 3 },
+					{ "star": 7, "keyword": null, "vector": 4 },
+					{ "star": 8, "keyword": null, "vector": 5 },
+					{ "star": 5, "keyword": null, "vector": 6 },
+					{ "star": 3, "keyword": null, "vector": 7 },
+					{ "star": 2, "keyword": null, "vector": 8 },
+					{ "star": 1, "keyword": null, "vector": 9 },
+					{ "star": 4, "keyword": null, "vector": 10 }
+				]
+			},
+			{
+				"question": "Who checks the quality of answers?",
+				"cited": null,
+				"hits": [
+					{ "star": 3, "keyword": 1, "vector": 1 },
+					{ "star": 0, "keyword": 2, "vector": 2 },
+					{ "star": 9, "keyword": null, "vector": 3 },
+					{ "star": 4, "keyword": null, "vector": 4 },
+					{ "star": 1, "keyword": null, "vector": 5 },
+					{ "star": 6, "keyword": null, "vector": 6 },
+					{ "star": 8, "keyword": null, "vector": 7 },
+					{ "star": 7, "keyword": null, "vector": 8 },
+					{ "star": 5, "keyword": null, "vector": 9 },
+					{ "star": 2, "keyword": null, "vector": 10 }
+				]
+			}
+		]
+	}
+}

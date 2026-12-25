@@ -157,6 +157,15 @@ export const portfolioContent: ContentChunk[] = [
 			evidence: 'small'
 		}
 	},
+	{
+		text: `This website also has an evaluation gate that decides whether a cheaper model may replace the one behind the job description match agent. It asks 33 fixed questions, five times each, and the pass rules were committed before the candidate model ran. A recorder in TypeScript saves every answer, and a Python script, tested with unittest, scores the answers and applies the rules. In the recorded run the gate blocked the candidate, which gave six more wrong answers than the live model when the rules allowed three.`,
+		metadata: {
+			source: 'projects-eval-gate',
+			category: 'projects',
+			title: 'This website',
+			evidence: 'small'
+		}
+	},
 
 	// --- Technical Architecture: RAG Pipeline ---
 	{

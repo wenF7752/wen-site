@@ -1,5 +1,6 @@
-// Runs one command of this folder: `node evals/gate/run.mjs <command> [args]`. Vite compiles
-// the TypeScript and resolves the SvelteKit imports, which plain Node cannot.
+// Runs one command of this folder: `node evals/gate/run.mjs <command> [args]`. The star map
+// recorder runs through it too, as `../star-map/record`. Vite compiles the TypeScript and
+// resolves the SvelteKit imports, which plain Node cannot.
 
 import { fileURLToPath } from 'node:url';
 import { runnerImport } from 'vite';
