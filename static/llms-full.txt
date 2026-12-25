@@ -6,7 +6,7 @@ Source for AI ingestion. Reorganized from the curated content chunks that also p
 
 ## Identity
 
-Wen Fang is a Full-Stack Developer specializing in AI-native development workflows. He is based in Phoenix, Arizona, USA. He builds production systems using AI-assisted architecture, agent orchestration, and modern web technologies. His approach combines deep technical skill with deliberate AI integration, where human judgment drives every decision.
+Wen Fang is a full-stack developer who now concentrates on applications built on large language models (LLMs). He is based in Phoenix, Arizona, USA. With more than three years of professional experience, he has taken a retrieval-augmented assistant from data pipeline to product interface, including retrieval, evaluation, and safety controls, under enterprise sign-in and data restrictions. He works with AI-native development workflows, where human judgment drives every decision.
 
 ## Engineering Philosophy
 
@@ -32,6 +32,8 @@ CI/CD pipelines with AI-driven quality gates ensure production confidence. Autom
 
 ## AI Engineering Skills
 
+**LLM Engineering** — retrieval-augmented generation (RAG), hybrid retrieval that fuses BM25 and vector search rankings, citation grounding, evaluation of model output, structured outputs, safety guardrails, and the Model Context Protocol (MCP) for agent tooling.
+
 **Agent Orchestration** — coordinating multi-agent systems, task decomposition, parallel delegation.
 
 **Context Engineering** — system prompt architecture, RAG pipeline design, MCP integration.
@@ -47,10 +49,10 @@ CI/CD pipelines with AI-driven quality gates ensure production confidence. Autom
 ## Tech Stack
 
 - **Languages**: TypeScript, JavaScript, Python, Java, C++, C#, Bash.
-- **Application frameworks**: React, Svelte and SvelteKit, Node.js, Express, NestJS.
-- **Data**: PostgreSQL, MySQL, MongoDB.
+- **Application frameworks**: React, Next.js, Svelte and SvelteKit, Node.js, Express, NestJS.
+- **Data**: PostgreSQL, MySQL, MSSQL, MongoDB.
 - **Infrastructure**: Docker, CI/CD pipelines, AWS, Azure DevOps, Vercel, Supabase, Nomad, Git.
-- **AI-assisted development**: Claude Code, Codex, Cursor, Lovable, Bolt. Spec-first development, AI-assisted TDD, Agile and Scrum practice, Retrieval-Augmented Generation patterns.
+- **AI-assisted development**: Claude Code, Codex, MCP, multi-agent workflows. Spec-first development, AI-assisted TDD, Agile and Scrum practice, Retrieval-Augmented Generation patterns.
 
 Wen's primary stack for personal projects: SvelteKit, TypeScript, Node.js, Tailwind CSS, and PostgreSQL. He uses Svelte 5 with the runes API exclusively and follows strict type-safety practices with TypeScript in strict mode.
 
@@ -62,7 +64,7 @@ Live: https://wenfang.dev/
 
 A meta-demonstration of Wen's AI workflow. The entire site was built using AI-assisted development: architecture planned by coding agents, implemented with AI-augmented editors, and validated through automated hooks. Stack: SvelteKit 2, Svelte 5 (runes API exclusively), TypeScript in strict mode, Tailwind CSS v4. Deployed to Vercel with Node.js 22.
 
-The site features a RAG-powered chatbot that demonstrates Retrieval-Augmented Generation in production. It uses Supabase pgvector for semantic search, OpenAI text-embedding-3-small for vectorization (1536-dimensional embeddings), and Moonshot Kimi (kimi-k2-turbo-preview) via an OpenAI-compatible API for response generation. Visitors can ask questions about Wen's experience and get grounded, accurate answers.
+The site features a RAG-powered chatbot that demonstrates Retrieval-Augmented Generation in production. It uses Supabase pgvector for semantic search, OpenAI text-embedding-3-small for vectorization (1536-dimensional embeddings), and Moonshot Kimi (kimi-k3.1-pro) via an OpenAI-compatible API for response generation. Visitors can ask questions about Wen's experience and get grounded, accurate answers.
 
 #### RAG pipeline detail
 
@@ -82,7 +84,7 @@ The chat API uses the Vercel AI SDK's manual stream control via createUIMessageS
 
 #### Database layer
 
-Supabase with the pgvector extension. A single documents table stores id (bigserial), content (text), metadata (jsonb with category and source fields), embedding (vector with 1536 dimensions matching OpenAI text-embedding-3-small output), and created_at (timestamptz). An IVFFlat index with 100 lists on the embedding column using cosine_ops enables fast approximate nearest neighbor search. A match_documents RPC function performs the similarity search with configurable threshold and result count.
+Supabase with the pgvector extension. A single documents table stores id (bigserial), content (text), metadata (jsonb with category, source, title, and evidence tier), embedding (vector with 1536 dimensions matching OpenAI text-embedding-3-small output), and created_at (timestamptz). An IVFFlat index with 100 lists on the embedding column using cosine_ops enables fast approximate nearest neighbor search. A match_documents RPC function performs the similarity search for the chat with configurable threshold and result count. The job match agent uses a hybrid_search_documents function that joins full-text keyword ranking with vector ranking by reciprocal rank fusion, and a match_usage table that keeps each day's spend and run count.
 
 #### Ingestion pipeline
 
@@ -91,6 +93,10 @@ The content ingestion pipeline is a standalone CLI script (scripts/ingest.ts) th
 #### Client-side implementation
 
 The portfolio chatbot's client uses Svelte 5 runes exclusively with the Vercel AI SDK's Chat class. Chat is typed with a generic UIMessage parameterized by ChatMessageMetadata (confidence level, source categories, suggested follow-ups). A Zod schema validates incoming metadata. The UI renders confidence badges (color-coded green/yellow/red), clickable source chips that scroll to relevant page sections, and follow-up suggestion buttons. A thinking indicator shows labeled states ("Analyzing query..." then "Generating response...") derived from the chat status.
+
+#### Job description match agent
+
+A visitor pastes a job description, and the agent looks in this knowledge base for evidence behind each requirement. The model chooses the search queries and whether to search again, while code limits the number of steps and checks every quote. Each requirement ends as holds, thin, or breaks, with no overall score. The job description is not stored, a daily spending cap applies, and an email goes out only after the visitor approves the draft.
 
 ### Omabite
 
@@ -126,6 +132,12 @@ He architects AI-assisted development harnesses, custom agent profiles, MCP tool
 He ships LLM-powered product features end-to-end: custom chatbots, RAG pipelines over domain data, streaming UX with completion-vs-truncation protocols, and output-contract validation that surfaces drift as warnings rather than silent corrections. He maintains a cross-session knowledge base that feeds agents hard-won debugging patterns (streaming protocols, effect races, LLM output validation, cache invariants), so AI tools learn from past mistakes instead of re-solving them.
 
 He builds SvelteKit applications end-to-end for thousands of students: Svelte 5 rune state models, server-side rendering, Azure AD JWT + LDAP authentication, accessible mobile-first UI, MSSQL stored procedures behind pooled connection wrappers, and Docker + Azure Pipelines CI/CD across dev, QA, and prod environments. He is the go-to teammate for AI tooling adoption and for debugging non-obvious concurrency, streaming, and LLM-boundary failures.
+
+In this role he also created a retrieval-augmented (RAG) assistant for university students, had a first release ready in about a month, and later adapted it for faculty. As its primary developer he worked on the data pipeline, retrieval, the API, and a multi-turn chat interface that can be embedded in other pages. Its ingestion tidies site content, splits it into passages, embeds and indexes them, detects what has changed, and runs scheduled rebuilds. Retrieval pairs keyword search with vector search. Every citation is validated, and the assistant declines to answer when the supporting evidence is weak.
+
+He designed the evaluation process that guides model changes and raises answer quality after launch. Judges compare two versions without knowing which is which, the tests include held-out questions, and a second reviewer checks the result independently. The process stopped a model upgrade that answered worse, and he then reworked the prompt until the newer model met the bar. He also put guardrails around LLM calls: content is classified in several layers, request rates and spending are capped, and a dashboard shows answer quality, cost, and user feedback.
+
+His other work includes an AI helper in an editor where people write curriculum together. It answers questions about the open document, turns source material into a draft of a whole course, and inserts a suggestion only after the author has reviewed it. He built a prototype knowledge service that makes internal wikis available through a search API, designed so that new teams join through configuration. His multi-agent coding workflows treat planning, implementation, and review as separate stages, and automated gates keep work from moving forward until its checks pass.
 
 ### Prior — Full-Stack Developer (2022–2023)
 

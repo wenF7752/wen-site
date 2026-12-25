@@ -15,16 +15,16 @@
 		<!-- Desktop Nav -->
 		<div class="hidden items-center gap-2 md:flex">
 			<a
-				href="#ai-workflow"
+				href="/#ai-workflow"
 				class="rounded-lg px-3.5 py-2 text-sm font-medium text-fg-secondary transition-colors hover:bg-white/[0.03] hover:text-surface-50"
 				>AI Workflow</a
 			>
 			<a
-				href="#projects"
+				href="/#projects"
 				class="rounded-lg px-3.5 py-2 text-sm font-medium text-fg-secondary transition-colors hover:bg-white/[0.03] hover:text-surface-50"
 				>Projects</a
 			>
-			<Button variant="outline" href="#contact">Contact</Button>
+			<Button variant="outline" href="/#contact">Contact</Button>
 		</div>
 
 		<!-- Mobile Toggle -->
@@ -68,13 +68,13 @@
 		<div
 			class="fixed inset-0 top-20 z-40 flex flex-col gap-6 border-t border-white/5 bg-surface-950/95 p-8 backdrop-blur-xl md:hidden"
 		>
-			<a href="#ai-workflow" class="text-2xl font-bold text-surface-50" onclick={toggleMenu}
+			<a href="/#ai-workflow" class="text-2xl font-bold text-surface-50" onclick={toggleMenu}
 				>AI Workflow</a
 			>
-			<a href="#projects" class="text-2xl font-bold text-surface-50" onclick={toggleMenu}
+			<a href="/#projects" class="text-2xl font-bold text-surface-50" onclick={toggleMenu}
 				>Projects</a
 			>
-			<Button variant="primary" href="#contact" class="w-full py-4 text-xl" onclick={toggleMenu}
+			<Button variant="primary" href="/#contact" class="w-full py-4 text-xl" onclick={toggleMenu}
 				>Contact</Button
 			>
 		</div>

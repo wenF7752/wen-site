@@ -13,9 +13,12 @@
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"format": "prettier --write .",
-		"format:check": "prettier --check ."
+		"format:check": "prettier --check .",
+		"test": "vitest run"
 	},
 	"devDependencies": {
+		"@electric-sql/pglite": "^0.6.4",
+		"@electric-sql/pglite-pgvector": "^0.2.0",
 		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-auto": "^7.0.0",
 		"@sveltejs/adapter-static": "^3.0.10",
@@ -37,7 +40,8 @@
 		"tailwindcss": "^4.1.18",
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.58.1",
-		"vite": "^7.3.1"
+		"vite": "^7.3.1",
+		"vitest": "^5.1.2"
 	},
 	"dependencies": {
 		"@ai-sdk/openai": "^3.0.52",

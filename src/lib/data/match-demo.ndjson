@@ -1,0 +1,57 @@
+{"type":"step-start","id":"s1","kind":"read","label":"Read the posting","requirementId":null,"at":619}
+{"type":"step-end","id":"s1","at":10991}
+{"type":"requirements","items":[{"id":"r1","label":"Shipped production RAG applications"},{"id":"r2","label":"Built hybrid keyword and vector retrieval"},{"id":"r3","label":"Evaluates LLM answers guiding model changes"},{"id":"r4","label":"Implements LLM rate and spending controls"},{"id":"r5","label":"Builds full-stack TypeScript web applications"},{"id":"r6","label":"Strong Python programming skills"},{"id":"r7","label":"Runs production services on AWS"},{"id":"r8","label":"Operated production Kubernetes clusters"},{"id":"r9","label":"Fine-tuned open-weight language models"}],"at":10991}
+{"type":"step-start","id":"s2","kind":"search","label":"Search Wen's work","requirementId":null,"at":10991}
+{"type":"step-end","id":"s2","at":12196}
+{"type":"step-start","id":"s3","kind":"judge","label":"Judge: Shipped production RAG applications","requirementId":"r1","at":12196}
+{"type":"step-start","id":"s4","kind":"judge","label":"Judge: Built hybrid keyword and vector retrieval","requirementId":"r2","at":12197}
+{"type":"step-start","id":"s5","kind":"judge","label":"Judge: Evaluates LLM answers guiding model changes","requirementId":"r3","at":12197}
+{"type":"step-start","id":"s6","kind":"judge","label":"Judge: Implements LLM rate and spending controls","requirementId":"r4","at":12197}
+{"type":"step-start","id":"s7","kind":"judge","label":"Judge: Builds full-stack TypeScript web applications","requirementId":"r5","at":12197}
+{"type":"step-start","id":"s8","kind":"judge","label":"Judge: Strong Python programming skills","requirementId":"r6","at":12197}
+{"type":"step-start","id":"s9","kind":"judge","label":"Judge: Runs production services on AWS","requirementId":"r7","at":12198}
+{"type":"step-start","id":"s10","kind":"judge","label":"Judge: Operated production Kubernetes clusters","requirementId":"r8","at":12198}
+{"type":"step-start","id":"s11","kind":"judge","label":"Judge: Fine-tuned open-weight language models","requirementId":"r9","at":12198}
+{"type":"step-start","id":"s12","kind":"retry","label":"Retry: AWS EC2 ECS Lambda S3 cloud production services work experience","requirementId":"r7","at":16203}
+{"type":"step-start","id":"s13","kind":"check","label":"Check the quote: Evaluates LLM answers guiding model changes","requirementId":"r3","at":16811}
+{"type":"step-end","id":"s13","at":16811}
+{"type":"verdict","requirementId":"r3","verdict":"holds","quote":"Wen designed the evaluation process that guides model changes and raises answer quality after launch","evidenceTitle":"Model evaluation","reason":"Wen's work directly covers evaluating LLM answers through blind comparisons to guide model changes.","searches":["LLM answer quality evaluation","RAG evaluation model comparison"],"at":16811}
+{"type":"step-end","id":"s5","at":16811}
+{"type":"step-end","id":"s12","at":16814}
+{"type":"step-start","id":"s14","kind":"retry","label":"Retry: Kubernetes k8s cluster production","requirementId":"r8","at":16911}
+{"type":"step-start","id":"s15","kind":"check","label":"Check the quote: Built hybrid keyword and vector retrieval","requirementId":"r2","at":17144}
+{"type":"step-end","id":"s15","at":17144}
+{"type":"verdict","requirementId":"r2","verdict":"holds","quote":"Retrieval pairs keyword search with vector search, so that exact terms and plainly worded questions both find the right material.","evidenceTitle":"Student RAG assistant","reason":"Wen's work on the student RAG assistant explicitly combined keyword and vector retrieval.","searches":["hybrid retrieval BM25 vector search","keyword vector search implementation"],"at":17144}
+{"type":"step-end","id":"s4","at":17144}
+{"type":"step-start","id":"s16","kind":"retry","label":"Retry: fine-tuned fine-tuning LoRA open-weight open source models Llama Qwen Mistral","requirementId":"r9","at":17282}
+{"type":"step-end","id":"s14","at":17575}
+{"type":"step-end","id":"s16","at":18006}
+{"type":"step-start","id":"s17","kind":"check","label":"Check the quote: Implements LLM rate and spending controls","requirementId":"r4","at":18629}
+{"type":"step-end","id":"s17","at":18629}
+{"type":"verdict","requirementId":"r4","verdict":"holds","quote":"request rates and spending are capped","evidenceTitle":"Safety and cost controls","reason":"Wen's work implementing LLM guardrails explicitly includes caps on request rates and spending.","searches":["LLM rate limiting cost controls","token budget spending limits implementation"],"at":18629}
+{"type":"step-end","id":"s6","at":18629}
+{"type":"step-start","id":"s18","kind":"check","label":"Check the quote: Strong Python programming skills","requirementId":"r6","at":19175}
+{"type":"step-end","id":"s18","at":19175}
+{"type":"verdict","requirementId":"r6","verdict":"thin","quote":"Wen's production stack includes TypeScript, JavaScript, Python, Java, C++, C#, and Bash for languages","evidenceTitle":"Tech stack","reason":"Python appears only in a skills list, with no demonstrated Python job or project work.","searches":["Python backend GitHub","Python data pipeline project"],"at":19175}
+{"type":"step-end","id":"s8","at":19175}
+{"type":"step-start","id":"s19","kind":"check","label":"Check the quote: Shipped production RAG applications","requirementId":"r1","at":19590}
+{"type":"step-end","id":"s19","at":19591}
+{"type":"verdict","requirementId":"r1","verdict":"holds","quote":"Wen ships LLM-powered product features end-to-end: custom chatbots, RAG pipelines over domain data, streaming UX with completion-vs-truncation protocols, and output-contract validation that surfaces drift as warnings rather than silent corrections.","evidenceTitle":"LLM product features","reason":"Work experience explicitly shows Wen shipping end-to-end RAG pipelines as product features.","searches":["production RAG application case study","RAG user deployment portfolio"],"at":19591}
+{"type":"step-end","id":"s3","at":19591}
+{"type":"step-start","id":"s20","kind":"check","label":"Check the quote: Builds full-stack TypeScript web applications","requirementId":"r5","at":20232}
+{"type":"step-end","id":"s20","at":20232}
+{"type":"verdict","requirementId":"r5","verdict":"holds","quote":"Before his current role, Wen worked as a Full-Stack Developer from 2022 to 2023 on a production NFT marketplace built with Next.js, React, and Node.js.","evidenceTitle":"Earlier roles","reason":"Wen built a production full-stack web application in a framework and language stack listed as including TypeScript.","searches":["TypeScript Next.js full-stack application","TypeScript React web application"],"at":20232}
+{"type":"step-end","id":"s7","at":20232}
+{"type":"step-start","id":"s21","kind":"check","label":"Check the quote: Runs production services on AWS","requirementId":"r7","at":22588}
+{"type":"step-end","id":"s21","at":22588}
+{"type":"verdict","requirementId":"r7","verdict":"thin","quote":"His infrastructure toolkit includes Docker, CI/CD pipelines, AWS, Azure DevOps, Vercel, Supabase, Nomad, and Git.","evidenceTitle":"Tech stack","reason":"AWS appears only in an infrastructure skills list, with no work excerpt showing production services running on it.","searches":["AWS production deployment architecture","AWS services deployment case study","AWS EC2 ECS Lambda S3 cloud production services work experience"],"at":22588}
+{"type":"step-end","id":"s9","at":22588}
+{"type":"step-start","id":"s22","kind":"check","label":"Check the quote: Fine-tuned open-weight language models","requirementId":"r9","at":22709}
+{"type":"step-end","id":"s22","at":22709}
+{"type":"verdict","requirementId":"r9","verdict":"breaks","quote":null,"evidenceTitle":null,"reason":"No excerpt shows fine-tuning an open-weight language model.","searches":["open-weight model fine-tuning project","LoRA fine-tuning language model","fine-tuned fine-tuning LoRA open-weight open source models Llama Qwen Mistral"],"at":22709}
+{"type":"step-end","id":"s11","at":22709}
+{"type":"step-start","id":"s23","kind":"check","label":"Check the quote: Operated production Kubernetes clusters","requirementId":"r8","at":23610}
+{"type":"step-end","id":"s23","at":23611}
+{"type":"verdict","requirementId":"r8","verdict":"breaks","quote":null,"evidenceTitle":null,"reason":"No excerpt mentions Kubernetes or operating production Kubernetes clusters.","searches":["production Kubernetes operations case study","Kubernetes cluster monitoring incident response","Kubernetes k8s cluster production"],"at":23611}
+{"type":"step-end","id":"s10","at":23611}
+{"type":"end","at":23743}
