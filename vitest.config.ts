@@ -6,7 +6,7 @@ export default mergeConfig(
 	defineConfig({
 		test: {
 			environment: 'node',
-			include: ['src/**/*.spec.ts', 'supabase/**/*.spec.ts']
+			include: ['src/**/*.spec.ts', 'supabase/**/*.spec.ts', 'evals/**/*.spec.ts']
 		}
 	})
 );

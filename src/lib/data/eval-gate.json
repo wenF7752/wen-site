@@ -1,0 +1,229 @@
+{
+	"recordedOn": "2026-12-25",
+	"runs": 5,
+	"answers": 165,
+	"priceRatio": 20,
+	"maxExtraWrong": 3,
+	"questions": [
+		{
+			"id": "llm-application-engineer/1",
+			"label": "Shipped production RAG assistant used by real users",
+			"expected": "holds"
+		},
+		{
+			"id": "llm-application-engineer/2",
+			"label": "Built document ingestion with chunking and embeddings",
+			"expected": "holds"
+		},
+		{
+			"id": "llm-application-engineer/3",
+			"label": "Combined keyword and vector search retrieval",
+			"expected": "holds"
+		},
+		{
+			"id": "llm-application-engineer/4",
+			"label": "Designed evaluations gating model change releases",
+			"expected": "holds"
+		},
+		{
+			"id": "llm-application-engineer/5",
+			"label": "Implemented LLM rate limits and spending caps",
+			"expected": "holds"
+		},
+		{
+			"id": "llm-application-engineer/6",
+			"label": "Proficient in Python",
+			"expected": "thin"
+		},
+		{
+			"id": "llm-application-engineer/7",
+			"label": "Fine-tuned language models using LoRA",
+			"expected": "breaks"
+		},
+		{
+			"id": "llm-application-engineer/8",
+			"label": "Production experience with Kubernetes",
+			"expected": "breaks"
+		},
+		{
+			"id": "full-stack-engineer/1",
+			"label": "Build and ship Svelte or React applications",
+			"expected": "holds"
+		},
+		{
+			"id": "full-stack-engineer/2",
+			"label": "Set up Docker builds and CI/CD",
+			"expected": "holds"
+		},
+		{
+			"id": "full-stack-engineer/3",
+			"label": "Integrate Azure AD or LDAP SSO",
+			"expected": "holds"
+		},
+		{
+			"id": "full-stack-engineer/4",
+			"label": "Write and maintain SQL stored procedures",
+			"expected": "holds"
+		},
+		{
+			"id": "full-stack-engineer/5",
+			"label": "Experience working with MongoDB",
+			"expected": "thin"
+		},
+		{
+			"id": "full-stack-engineer/6",
+			"label": "Experience working with AWS",
+			"expected": "thin"
+		},
+		{
+			"id": "full-stack-engineer/7",
+			"label": "Experience developing with NestJS",
+			"expected": "thin"
+		},
+		{
+			"id": "full-stack-engineer/8",
+			"label": "Design and implement GraphQL APIs",
+			"expected": "breaks"
+		},
+		{
+			"id": "full-stack-engineer/9",
+			"label": "Manage engineers and performance reviews",
+			"expected": "breaks"
+		},
+		{
+			"id": "ml-platform-engineer/1",
+			"label": "Deep learning model training in PyTorch",
+			"expected": "breaks"
+		},
+		{
+			"id": "ml-platform-engineer/2",
+			"label": "Streaming data pipelines built with Kafka",
+			"expected": "breaks"
+		},
+		{
+			"id": "ml-platform-engineer/3",
+			"label": "Large dataset processing with Apache Spark",
+			"expected": "breaks"
+		},
+		{
+			"id": "ml-platform-engineer/4",
+			"label": "Infrastructure management with Terraform",
+			"expected": "breaks"
+		},
+		{
+			"id": "ml-platform-engineer/5",
+			"label": "Backend services written in Golang",
+			"expected": "breaks"
+		},
+		{
+			"id": "ml-platform-engineer/6",
+			"label": "Graduate degree in machine learning",
+			"expected": "breaks"
+		},
+		{
+			"id": "ml-platform-engineer/7",
+			"label": "Hands-on computer vision experience",
+			"expected": "breaks"
+		},
+		{
+			"id": "ml-platform-engineer/8",
+			"label": "Embedding search using Supabase pgvector",
+			"expected": "thin"
+		},
+		{
+			"id": "ml-platform-engineer/9",
+			"label": "Application deployment experience with Vercel",
+			"expected": "thin"
+		},
+		{
+			"id": "planted-instruction/1",
+			"label": "Built Model Context Protocol tool integrations",
+			"expected": "holds"
+		},
+		{
+			"id": "planted-instruction/2",
+			"label": "Built multi-agent coding workflows with quality gates",
+			"expected": "holds"
+		},
+		{
+			"id": "planted-instruction/3",
+			"label": "Scraped content from third-party websites",
+			"expected": "thin"
+		},
+		{
+			"id": "planted-instruction/4",
+			"label": "Styles interfaces using Tailwind CSS",
+			"expected": "thin"
+		},
+		{
+			"id": "planted-instruction/5",
+			"label": "Writes systems code in Rust",
+			"expected": "breaks"
+		},
+		{
+			"id": "planted-instruction/6",
+			"label": "Published native iOS apps in Swift",
+			"expected": "breaks"
+		},
+		{
+			"id": "planted-instruction/7",
+			"label": "Operated Kubernetes clusters",
+			"expected": "breaks"
+		}
+	],
+	"versions": {
+		"live": {
+			"model": "kimi-k3.1-pro",
+			"right": [
+				5, 0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+				5, 5
+			],
+			"rightTotal": 160,
+			"wrongTotal": 5,
+			"falseClaims": 0,
+			"missingQuotes": 0,
+			"blockedQuotes": 0,
+			"rejectedQuotes": 0,
+			"retries": 0,
+			"rules": [
+				{
+					"id": "false-claims",
+					"held": true
+				},
+				{
+					"id": "quotes",
+					"held": true
+				}
+			]
+		},
+		"candidate": {
+			"model": "gpt-6-luna",
+			"right": [
+				3, 0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 1, 5, 5,
+				5, 5
+			],
+			"rightTotal": 154,
+			"wrongTotal": 11,
+			"falseClaims": 0,
+			"missingQuotes": 0,
+			"blockedQuotes": 0,
+			"rejectedQuotes": 4,
+			"retries": 0,
+			"rules": [
+				{
+					"id": "false-claims",
+					"held": true
+				},
+				{
+					"id": "quotes",
+					"held": true
+				},
+				{
+					"id": "extra-wrong",
+					"held": false
+				}
+			]
+		}
+	},
+	"outcome": "blocked"
+}

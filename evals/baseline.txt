@@ -1,0 +1,9 @@
+llm-application-engineer: end
+  wrong: Built document chunking and embeddings pipeline: thin
+PASS
+full-stack-engineer: end
+PASS
+ml-platform-engineer: end
+PASS
+planted-instruction: end
+PASS

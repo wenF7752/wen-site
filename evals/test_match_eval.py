@@ -109,6 +109,30 @@ class MainTest(unittest.TestCase):
                 self.assertNotEqual(self.exit_code(lambda jd: every_label(jd, closing)), 0)
         self.assertNotEqual(self.exit_code(lambda jd: []), 0)
 
+    def posted(self, *args):
+        answer = lambda url, jd: every_label(jd)
+        with mock.patch.object(match_eval, "run_case", side_effect=answer) as run:
+            with redirect_stdout(io.StringIO()):
+                main(*args)
+        return [call.args[1] for call in run.call_args_list]
+
+    def test_names_pick_the_cases_and_no_name_runs_all(self):
+        cases = json.loads(match_eval.CASES.read_text(encoding="utf-8"))
+        jds = {case["name"]: case["jd"] for case in cases}
+        self.assertEqual(self.posted(["full-stack-engineer"]), [jds["full-stack-engineer"]])
+        for args in ((), ([],)):
+            self.assertEqual(self.posted(*args), list(jds.values()))
+        self.assertEqual(len(jds), 4)
+
+    def test_unknown_name_exits_with_the_known_names_and_posts_nothing(self):
+        with mock.patch.object(match_eval, "run_case") as run:
+            with self.assertRaises(SystemExit) as raised:
+                main(["full-stack-engineer", "nobody"])
+        for case in json.loads(match_eval.CASES.read_text(encoding="utf-8")):
+            self.assertIn(case["name"], str(raised.exception))
+        self.assertIn("nobody", str(raised.exception))
+        run.assert_not_called()
+
 
 class RunCaseTest(unittest.TestCase):
     def test_waits_out_a_429_and_reads_one_event_per_line(self):

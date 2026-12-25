@@ -1,6 +1,7 @@
 """Post each labelled JD to a running /api/match and compare the verdicts with the labels.
 
 Every post is a real run: it writes the spend counter and costs money.
+Case names as arguments limit the posts to those cases.
 """
 
 import json
@@ -87,10 +88,16 @@ def run_case(url: str, jd: str) -> list[dict]:
         return [json.loads(line) for line in response if line.strip()]
 
 
-def main() -> int:
+def main(names: list[str] | None = None) -> int:
+    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    if names:
+        known = [case["name"] for case in cases]
+        if unknown := [name for name in names if name not in known]:
+            raise SystemExit(f"unknown case {', '.join(unknown)}, known: {', '.join(known)}")
+        cases = [case for case in cases if case["name"] in names]
     kb_text = KB.read_text(encoding="utf-8")
     failed = False
-    for case in json.loads(CASES.read_text(encoding="utf-8")):
+    for case in cases:
         expected = [
             Expected(label["pattern"], tuple(label["allowed"]), label["no_evidence"])
             for label in case["expected"]
@@ -113,4 +120,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

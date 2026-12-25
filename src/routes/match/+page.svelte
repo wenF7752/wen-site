@@ -253,6 +253,7 @@
 				{#if !live}
 					<Button variant="outline" type="button" onclick={playDemo}>Replay</Button>
 				{/if}
+				<Button variant="outline" href="/eval">How it is tested</Button>
 			</div>
 		</div>
 
