@@ -23,11 +23,39 @@ RUNS = 5
 # Per 1M input and output tokens, the live model costs $2 and $10, the candidate $0.10 and $0.50.
 PRICE_RATIO = 20
 CAUSES = ("quote rejected", "model said breaks", "chunk not seen", "not found")
+# As in evidence.ts, which rejects a shorter quote and maps curly quotes and dashes to plain ones.
+MIN_QUOTE_CHARS = 20
+MIN_QUOTE_WORDS = 4
+PLAIN_MARKS = str.maketrans(
+    dict.fromkeys("\u2018\u2019\u201a\u201b", "'")
+    | dict.fromkeys("\u201c\u201d\u201e\u201f", '"')
+    | dict.fromkeys("\u2010\u2011\u2012\u2013\u2014\u2015\u2212", "-")
+)
 
 
 def read_results(path: Path) -> list[dict]:
     # Not splitlines(): a line separator character may stand unescaped inside a string.
     return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
+
+
+def rejection(result: dict, kb_text: str) -> dict | None:
+    """The quote that the code turned into `breaks`, and why. None when it rejected no quote."""
+    proposed = result["proposed"] or {}
+    if result["verdict"] != "breaks" or proposed.get("verdict") not in ("holds", "thin"):
+        return None
+    quote = proposed.get("quote")
+    words = (quote or "").translate(PLAIN_MARKS).split()
+    if not words:
+        return None
+    # Whitespace runs may differ, so both sides are compared with single spaces.
+    plain = " ".join(words)
+    if plain not in " ".join(kb_text.translate(PLAIN_MARKS).split()):
+        cause = "not-found"
+    elif len(words) < MIN_QUOTE_WORDS or len(plain) < MIN_QUOTE_CHARS:
+        cause = "too-short"
+    else:
+        cause = "wrong-source"
+    return {"quote": quote, "cause": cause}
 
 
 def summarize(
@@ -38,6 +66,9 @@ def summarize(
         sum(r["question"] == q["id"] and r["verdict"] == q["expected"] for r in results)
         for q in questions
     ]
+    causes = Counter(
+        rejected["cause"] for r in results if (rejected := rejection(r, kb_text))
+    )
     return {
         "model": results[0]["model"],
         "right": right,
@@ -45,10 +76,8 @@ def summarize(
         "wrongTotal": counts.wrong,
         "falseClaims": counts.false_claims,
         "missingQuotes": counts.missing_quotes,
-        "blockedQuotes": sum(
-            r["verdict"] == "breaks" and (r["proposed"] or {}).get("verdict") in ("holds", "thin")
-            for r in results
-        ),
+        "blockedQuotes": causes["not-found"],
+        "rejectedQuotes": causes.total() - causes["not-found"],
         "retries": sum(len(r["errors"]) for r in results),
         "rules": [
             {"id": rule, "held": held} for rule, held in check_rules(counts, live).items()
@@ -85,6 +114,7 @@ def build(
                     key: lines[q["id"], run][key]
                     for key in ("verdict", "quote", "evidenceTitle", "reason")
                 }
+                | {"rejected": rejection(lines[q["id"], run], kb_text)}
                 for run in range(1, RUNS + 1)
             ]
             for name, lines in by_pair.items()

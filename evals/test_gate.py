@@ -110,19 +110,48 @@ class BuildTest(unittest.TestCase):
             with self.subTest(message), self.assertRaisesRegex(ValueError, message):
                 build(QUESTIONS, first, second, KB)
 
-    def test_blocked_quotes_are_proposals_that_the_code_turned_into_breaks(self):
-        def shown(verdict, proposed):
-            return answer(verdict) | {"proposed": {"verdict": proposed}}
+    def test_only_a_quote_that_the_kb_does_not_hold_counts_as_blocked(self):
+        def shown(verdict, proposed, quote):
+            return answer(verdict) | {"proposed": {"verdict": proposed, "quote": quote}}
 
-        summary = decide(
-            {
-                (1, 1): shown("breaks", "holds"),
-                (1, 2): shown("breaks", "thin"),
-                (1, 3): shown("thin", "holds"),
-                (2, 1): shown("breaks", "breaks"),
-            }
+        changes = {
+            (1, 1): shown("breaks", "holds", "Wen ran Kubernetes for five years"),
+            # Real text, with other whitespace than the knowledge base has.
+            (1, 2): shown("breaks", "thin", "Wen  designed\nthe evaluation process"),
+            (1, 3): shown("breaks", "holds", "Wen designed the"),
+            (1, 4): shown("breaks", "holds", None),
+            (1, 5): shown("thin", "holds", QUOTE),
+            (2, 1): shown("breaks", "breaks", "Wen ran Kubernetes for five years"),
+        }
+        summary, answers = build(QUESTIONS, results("live"), results("candidate", changes), KB)
+        version = summary["versions"]["candidate"]
+        self.assertEqual((version["blockedQuotes"], version["rejectedQuotes"]), (1, 2))
+        causes = [
+            item["rejected"] and item["rejected"]["cause"]
+            for item in answers["case/1"]["candidate"]
+        ]
+        self.assertEqual(causes, ["not-found", "wrong-source", "too-short", None, None])
+        self.assertEqual(
+            answers["case/1"]["candidate"][2]["rejected"],
+            {"quote": "Wen designed the", "cause": "too-short"},
         )
-        self.assertEqual(summary["versions"]["candidate"]["blockedQuotes"], 2)
+        self.assertIsNone(answers["case/2"]["candidate"][0]["rejected"])
+
+    def test_a_quote_is_looked_up_as_the_code_looks_it_up(self):
+        kb = 'The team called it "eval first" - Wen\'s rule for model changes.'
+        cases = {
+            # Curly quotes and dashes stand for the plain ones.
+            "it \u201ceval first\u201d \u2013 Wen\u2019s rule": "wrong-source",
+            "called it eval first, the rule of Wen": "not-found",
+            # Under 4 words, and under 20 characters.
+            "model changes, honestly": "not-found",
+            "rule for model": "too-short",
+            "for model changes.": "too-short",
+        }
+        for quote, cause in cases.items():
+            with self.subTest(quote):
+                result = {"verdict": "breaks", "proposed": {"verdict": "holds", "quote": quote}}
+                self.assertEqual(gate.rejection(result, kb), {"quote": quote, "cause": cause})
 
     def test_page_data(self):
         live = results("live", {(1, 4): answer("thin") | {"errors": ["a", "b"]}})
@@ -147,7 +176,7 @@ class BuildTest(unittest.TestCase):
         )
         self.assertEqual(
             list(answers["case/1"]["candidate"][0]),
-            ["verdict", "quote", "evidenceTitle", "reason"],
+            ["verdict", "quote", "evidenceTitle", "reason", "rejected"],
         )
 
 
@@ -167,6 +196,26 @@ class MongodbTest(unittest.TestCase):
         self.assertIn("wrong in 4 of 5 runs", report)
         for cause in ("quote rejected", "model said breaks", "chunk not seen", "not found"):
             self.assertIn(f"{cause}: 1", report)
+
+    def test_with_no_known_mongodb_chunk_only_the_first_hits_prove_a_miss(self):
+        questions = [*QUESTIONS[:2], QUESTIONS[2] | {"hits": [{"id": 1, "text": KB}]}]
+        thin = answer("breaks") | {"proposed": {"verdict": "thin"}}
+        lines = results(
+            "live",
+            {
+                (3, 1): thin | {"firstChunks": [1, 2], "seenChunks": [1, 2]},
+                # A second search brought a chunk that may be the one.
+                (3, 2): thin | {"firstChunks": [1], "seenChunks": [1, 4]},
+            },
+        )
+        report = mongodb_report(questions, [line for line in lines if line["run"] <= 2])
+        self.assertIn("chunk not seen: 1", report)
+        self.assertIn("quote rejected: 1", report)
+
+    def test_it_needs_exactly_one_mongodb_question(self):
+        for count, questions in ((0, QUESTIONS[:2]), (2, [QUESTIONS[2], QUESTIONS[2]])):
+            with self.subTest(count), self.assertRaisesRegex(ValueError, f"{count} MongoDB"):
+                mongodb_report(questions, [])
 
 
 class MainTest(unittest.TestCase):
