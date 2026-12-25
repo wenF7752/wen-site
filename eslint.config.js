@@ -29,7 +29,7 @@ export default ts.config(
 	},
 	{
 		rules: {
-			// Static site with hash links and external URLs only, no SvelteKit routing
+			// The site has no base path, so a plain href is correct without resolve()
 			'svelte/no-navigation-without-resolve': 'off'
 		}
 	},
