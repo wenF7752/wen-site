@@ -3,7 +3,7 @@
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
 	type BaseProps = {
-		variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+		variant?: 'primary' | 'outline';
 		children: Snippet;
 	};
 
@@ -18,9 +18,7 @@
 	const baseClass = 'btn';
 	const variants = {
 		primary: 'btn-primary',
-		secondary: 'btn-secondary',
-		outline: 'btn-outline',
-		ghost: 'hover:bg-surface-100 text-surface-600'
+		outline: 'btn-outline'
 	};
 
 	const classes = $derived(`${baseClass} ${variants[variant]}`);

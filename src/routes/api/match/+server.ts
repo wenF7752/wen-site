@@ -4,12 +4,8 @@
 import { json } from '@sveltejs/kit';
 import { runMatch } from '$lib/server/match/agent';
 import { checkRate } from '$lib/server/rate-limit';
-import {
-	JD_MAX_CHARS,
-	JD_MIN_CHARS,
-	matchRequestSchema,
-	type MatchErrorBody
-} from '$lib/types/match';
+import { JD_MAX_CHARS, JD_MIN_CHARS, type MatchErrorBody } from '$lib/types/match';
+import { matchRequestSchema } from '$lib/types/match-schemas';
 import type { RequestHandler } from './$types';
 
 const RATE_LIMIT = 5;

@@ -2,14 +2,12 @@ export interface AISkillCard {
 	name: string;
 	role: string;
 	details: string[];
-	category: 'orchestration' | 'engineering' | 'quality';
 }
 
 export interface WorkflowStep {
 	phase: string;
 	description: string;
 	skills: string[];
-	detail: string;
 }
 
 export const aiSkills: AISkillCard[] = [
@@ -20,8 +18,7 @@ export const aiSkills: AISkillCard[] = [
 			'Multi-agent pipeline design and coordination',
 			'Task decomposition and parallel delegation',
 			'Agent memory, tool-use, and context management'
-		],
-		category: 'orchestration'
+		]
 	},
 	{
 		name: 'Context Engineering',
@@ -30,8 +27,7 @@ export const aiSkills: AISkillCard[] = [
 			'System prompt architecture and optimization',
 			'RAG pipeline design with vector retrieval',
 			'MCP integration for external data sources'
-		],
-		category: 'engineering'
+		]
 	},
 	{
 		name: 'AI-Assisted Architecture',
@@ -40,8 +36,7 @@ export const aiSkills: AISkillCard[] = [
 			'AI-driven system design and planning',
 			'Codebase-wide refactors with full context',
 			'Automated scaffolding and boilerplate generation'
-		],
-		category: 'engineering'
+		]
 	},
 	{
 		name: 'Harness Engineering',
@@ -50,8 +45,7 @@ export const aiSkills: AISkillCard[] = [
 			'Pre/post-action hooks and quality gates',
 			'AI-driven code review and PR analysis',
 			'Automated testing, linting, and deployment pipelines'
-		],
-		category: 'quality'
+		]
 	},
 	{
 		name: 'Prompt Engineering',
@@ -60,8 +54,7 @@ export const aiSkills: AISkillCard[] = [
 			'Chain-of-thought and few-shot prompt design',
 			'Prompt evaluation and regression testing',
 			'Domain-specific prompt libraries and templates'
-		],
-		category: 'engineering'
+		]
 	},
 	{
 		name: 'Agentic Workflow Design',
@@ -70,8 +63,7 @@ export const aiSkills: AISkillCard[] = [
 			'Research-plan-execute development cycles',
 			'Delegate-review-own operating models',
 			'Critical evaluation of AI-generated output'
-		],
-		category: 'orchestration'
+		]
 	}
 ];
 
@@ -79,29 +71,21 @@ export const workflowSteps: WorkflowStep[] = [
 	{
 		phase: 'Architect',
 		description: 'AI-assisted system design and planning',
-		skills: ['Context Engineering', 'Architecture'],
-		detail:
-			'Explore tradeoffs, generate architecture plans, and reason about system design with AI as a thinking partner before writing code.'
+		skills: ['Context Engineering', 'Architecture']
 	},
 	{
 		phase: 'Build',
 		description: 'Agent-orchestrated implementation',
-		skills: ['Agent Orchestration', 'Prompt Engineering'],
-		detail:
-			'Decompose features into agent-ready tasks, delegate to parallel AI workflows, and synthesize results with human oversight at every merge point.'
+		skills: ['Agent Orchestration', 'Prompt Engineering']
 	},
 	{
 		phase: 'Validate',
 		description: 'Automated quality and critical review',
-		skills: ['Harness Engineering', 'Code Review'],
-		detail:
-			'AI-powered PR review, automated lint and type-check hooks, regression testing pipelines. Final judgment is always human.'
+		skills: ['Harness Engineering', 'Code Review']
 	},
 	{
 		phase: 'Ship',
 		description: 'CI/CD with AI-driven confidence',
-		skills: ['CI/CD Automation', 'Quality Gates'],
-		detail:
-			'Automated build verification, static analysis gates, and deployment pipelines with AI-assisted monitoring and rollback.'
+		skills: ['CI/CD Automation', 'Quality Gates']
 	}
 ];

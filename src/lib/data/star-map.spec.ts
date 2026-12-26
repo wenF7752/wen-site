@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { splitPassages } from '../map/passages';
 import { splitVectors } from '../map/ranks';
 import { passageKey } from '../server/map/search';
-import { starMapFileSchema, starMapSamplesFileSchema, type Hit } from '../types/star-map';
+import type { Hit } from '../types/star-map';
+import { starMapFileSchema, starMapSamplesFileSchema } from '../types/star-map-schemas';
 import { portfolioContent } from './portfolio-content';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -20,14 +21,15 @@ const upTo = (count: number) => Array.from({ length: count }, (_, i) => i);
 
 describe('the recorded star map', () => {
 	// This fails after an edit of the knowledge base until the map is recorded again.
-	it('has one star for each passage of the knowledge base', () => {
+	// The chat finds the passage of a vector by its position, so the order counts too.
+	it('has one star for each passage of the knowledge base, in its order', () => {
 		const recorded = wen.stars.map(({ key, title, text }) => [key, title, text]);
 		const current = portfolioContent.map(({ text, metadata }) => [
 			passageKey(text),
 			metadata.title,
 			text
 		]);
-		expect(recorded.sort()).toEqual(current.sort());
+		expect(recorded).toEqual(current);
 	});
 
 	it('holds the example questions', () => {

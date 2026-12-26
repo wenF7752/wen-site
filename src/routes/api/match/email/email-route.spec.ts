@@ -41,6 +41,19 @@ describe('POST /api/match/email', () => {
 		expect(send).toHaveBeenCalledExactlyOnceWith(DRAFT);
 	});
 
+	it('passes on that an earlier version was already accepted', async () => {
+		const error = { name: 'invalid_idempotent_request', message: 'PROVIDER-DETAIL-4417' };
+		send.mockResolvedValue({ ok: false, error });
+
+		const response = await post(DRAFT, '10.0.1.7');
+
+		expect(response.status).toBe(200);
+		expect(await response.json()).toEqual({
+			ok: true,
+			message: 'An earlier version of this message was already accepted.'
+		});
+	});
+
 	it.each([
 		['a body of 19 characters', { ...DRAFT, body: `   ${'a'.repeat(19)}   ` }],
 		['a body with no letter', { ...DRAFT, body: '1234567890 !?!? 1234567890' }],
@@ -85,7 +98,7 @@ describe('POST /api/match/email', () => {
 		expect(send).not.toHaveBeenCalled();
 	});
 
-	it("answers 502 to a provider failure and only logs the provider's text", async () => {
+	it('answers 502 to a provider failure and logs only the error name', async () => {
 		const error = { name: 'validation_error', message: 'PROVIDER-DETAIL-4417' };
 		send.mockResolvedValue({ ok: false, error });
 		const log = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -96,6 +109,6 @@ describe('POST /api/match/email', () => {
 		expect(response.status).toBe(502);
 		expect(JSON.parse(text)).toEqual({ ok: false, message: expect.any(String) });
 		expect(text).not.toContain(error.message);
-		expect(log).toHaveBeenCalledWith(expect.any(String), error);
+		expect(log.mock.calls).toEqual([[expect.any(String), error.name]]);
 	});
 });

@@ -1,8 +1,26 @@
 @import 'tailwindcss';
 
+@font-face {
+	font-family: 'Geist';
+	src: url('./lib/assets/fonts/geist-latin.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+/* Arial at the width and line height of Geist, so that the swap moves no line. */
+@font-face {
+	font-family: 'Geist Fallback';
+	src: local('Arial'), local('Liberation Sans'), local('Arimo');
+	size-adjust: 102%;
+	ascent-override: 98.5%;
+	descent-override: 28.9%;
+	line-gap-override: 0%;
+}
+
 @theme {
-	--font-sans: 'Inter', sans-serif;
-	--font-mono: 'JetBrains Mono', monospace;
+	--font-sans: 'Geist', 'Geist Fallback', sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+	--default-transition-duration: 120ms;
 
 	/* Brand colors - brightened for dark mode visibility */
 	--color-brand-primary: #10b981;
@@ -12,7 +30,6 @@
 
 	/* Foreground scale (hero-oriented, complements surface-*) */
 	--color-fg-secondary: #b6c0d4;
-	--color-fg-tertiary: #6b7690;
 
 	/* Surface colors */
 	--color-surface-50: #f8fafc;
@@ -30,11 +47,29 @@
 
 @layer base {
 	html {
-		scroll-behavior: smooth;
+		color-scheme: dark;
 	}
 
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	/* The glow sits at the top of the page and scrolls with it: a fixed layer repaints on scroll. */
 	body {
-		@apply bg-surface-950 font-sans text-surface-400 antialiased;
+		@apply bg-surface-950 font-sans text-[17px] leading-[1.6] text-fg-secondary antialiased;
+		background-image: radial-gradient(
+			60rem 36rem at 25% 20rem,
+			color-mix(in srgb, var(--color-brand-primary) 10%, transparent),
+			transparent 70%
+		);
+		background-repeat: no-repeat;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-brand-primary);
+		outline-offset: 3px;
 	}
 
 	/* Custom selection */
@@ -53,73 +88,33 @@
 	}
 
 	h1 {
-		@apply text-4xl leading-[1.05] md:text-6xl lg:text-7xl;
+		font-size: clamp(40px, 6.2vw, 88px);
+		line-height: 1.05;
+		letter-spacing: -0.04em;
 	}
 	h2 {
-		@apply text-3xl md:text-5xl;
+		font-size: clamp(28px, 3.6vw, 48px);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
 	}
 	h3 {
-		@apply text-2xl md:text-3xl;
+		@apply font-semibold;
+		font-size: 20px;
+		line-height: 1.35;
 	}
 }
 
 @layer components {
-	/* Glass navigation */
-	.glass-nav {
-		@apply sticky top-0 z-50 border-b border-white/5 bg-surface-950/80 backdrop-blur-xl;
-	}
-
 	/* Buttons */
 	.btn {
-		@apply inline-flex cursor-pointer items-center justify-center rounded-lg px-6 py-3 font-semibold transition-all duration-200 focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface-950 focus:outline-none;
+		@apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[10px] px-6 py-2.5 font-semibold transition-colors motion-reduce:transition-none;
 	}
 
 	.btn-primary {
-		@apply bg-brand-primary text-surface-950 hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(16,185,129,0.35)] focus:ring-brand-primary;
-	}
-
-	.btn-secondary {
-		@apply bg-brand-accent text-white hover:-translate-y-0.5 hover:shadow-[0_0_24px_rgba(59,130,246,0.35)] focus:ring-brand-accent;
+		@apply bg-brand-primary text-surface-950 hover:bg-brand-primary/85;
 	}
 
 	.btn-outline {
-		@apply border border-surface-700 text-surface-300 hover:border-brand-primary hover:text-brand-primary focus:ring-brand-primary;
-	}
-
-	/* Glass card */
-	.card {
-		@apply rounded-xl border border-white/[0.06] bg-white/[0.02] transition-all duration-300 hover:border-white/[0.12] hover:bg-white/[0.04] hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)];
-	}
-
-	/* Scroll reveal */
-	.reveal {
-		opacity: 0;
-		transform: translateY(1.5rem);
-		transition:
-			opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-			transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-	.reveal.revealed {
-		opacity: 1;
-		transform: translateY(0);
-	}
-
-	/* Gradient text utility */
-	.text-gradient {
-		@apply bg-gradient-to-r from-brand-primary to-brand-accent bg-clip-text text-transparent;
-	}
-
-	/* 4-stop headline gradient (handoff: emerald → teal → sky → blue) */
-	.text-gradient-headline {
-		background: linear-gradient(
-			90deg,
-			var(--color-brand-primary) 0%,
-			var(--color-brand-teal) 35%,
-			var(--color-brand-sky) 70%,
-			var(--color-brand-accent) 100%
-		);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
+		@apply border border-white/10 text-surface-50 hover:border-brand-primary hover:text-brand-primary;
 	}
 }

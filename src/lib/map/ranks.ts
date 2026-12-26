@@ -87,9 +87,9 @@ export function rankPassages(
 		.sort((a, b) => fused(b) - fused(a));
 }
 
-export function closestStars(vector: Float32Array, others: Float32Array[]): Closest[] {
+export function closestStars(vector: Float32Array, others: Float32Array[], count = 3): Closest[] {
 	return others
 		.map((other, star) => ({ star, similarity: dot(vector, other) }))
 		.sort((a, b) => b.similarity - a.similarity)
-		.slice(0, 3);
+		.slice(0, count);
 }

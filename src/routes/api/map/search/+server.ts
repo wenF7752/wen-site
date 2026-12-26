@@ -3,14 +3,12 @@
 
 import { json } from '@sveltejs/kit';
 import mapFile from '$lib/data/star-map.json';
-import { embedTexts, mapDatabase, rankDocuments } from '$lib/server/map/search';
-import { LogSafeError } from '$lib/server/match/budget';
+import { embedTexts } from '$lib/server/embedding';
+import { safeReason } from '$lib/server/log-safe';
+import { mapDatabase, rankDocuments } from '$lib/server/map/search';
 import { checkRate } from '$lib/server/rate-limit';
-import {
-	mapSearchRequestSchema,
-	type MapErrorBody,
-	type MapSearchResponse
-} from '$lib/types/star-map';
+import type { MapErrorBody, MapSearchResponse } from '$lib/types/star-map';
+import { mapSearchRequestSchema } from '$lib/types/star-map-schemas';
 import type { RequestHandler } from './$types';
 
 // The question kind of /api/map/embed counts in the same bucket.
@@ -46,10 +44,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 		}
 		return json({ passages } satisfies MapSearchResponse);
 	} catch (err) {
-		// Only a LogSafeError message is known to hold no visitor text.
-		const reason =
-			err instanceof LogSafeError ? err.message : err instanceof Error ? err.name : 'unknown';
-		console.error('[map] search failed:', reason);
+		console.error('[map] search failed:', safeReason(err));
 		const body: MapErrorBody = { code: 'unavailable', error: 'Search is not available.' };
 		return json(body, { status: 503 });
 	}

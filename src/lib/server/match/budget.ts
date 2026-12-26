@@ -29,11 +29,6 @@ const MAX_BYTES_PER_CHAR = 3;
 // tool schemas, requirement label and queries.
 const PROMPT_BYTES = 2000;
 
-// An error whose message is built from safe parts only, so the log may print it.
-export class LogSafeError extends Error {
-	override name = 'LogSafeError';
-}
-
 export interface Reservation {
 	day: string;
 	amountMicros: number;

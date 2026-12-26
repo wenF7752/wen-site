@@ -5,11 +5,11 @@ import { APICallError, type LanguageModelUsage } from 'ai';
 import { env } from '$env/dynamic/private';
 import type { MatchEvent, StepKind } from '$lib/types/match';
 import { CHAT_PROVIDER_OPTIONS, createChatModel } from '../chat-model';
+import { LogSafeError } from '../log-safe';
 import {
 	costMicros,
 	extractWorstCaseMicros,
 	judgeWorstCaseMicros,
-	LogSafeError,
 	reserveRun,
 	settleRun
 } from './budget';

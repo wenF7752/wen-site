@@ -14,15 +14,6 @@
 	let selectedId = $state(summary.questions[Math.max(0, missed)].id);
 </script>
 
-<svelte:head>
-	<title>Eval gate | Wen Fang</title>
-	<meta
-		name="description"
-		content="A recorded evaluation that decides whether a cheaper model may replace the one behind Wen Fang's job description matcher, with every answer."
-	/>
-	<link rel="canonical" href="https://wenfang.dev/eval" />
-</svelte:head>
-
 <div class="eval">
 	<div class="mx-auto max-w-7xl px-6 pt-14 pb-16 md:px-14">
 		<GateStage {summary} {selectedId} onselect={(id) => (selectedId = id)} />

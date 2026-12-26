@@ -50,6 +50,17 @@ const ranked = (...keys: string[]) =>
 const embedded = (body: { texts?: string[] }) =>
 	answer({ vectors: Buffer.from(vectors(body.texts?.length ?? 1)).toString('base64') });
 
+// A full answer in which only the first passage is changed.
+const rankedBut = (change: object) =>
+	answer({
+		passages: ['c', 'a', 'b'].map((key, i) => ({
+			key,
+			keyword: null,
+			vector: i + 1,
+			...(i === 0 && change)
+		}))
+	});
+
 type Route = (body: { texts?: string[] }) => Response | Promise<Response>;
 let routes: { search: Route; embed: Route; bin: () => Response | Promise<Response> };
 let requests: string[];
@@ -128,7 +139,11 @@ describe("questions on Wen's sky", () => {
 		['an unknown key', () => ranked('a', 'b', 'd')],
 		['a 503', refusal(503, 'unavailable')],
 		['a network error', offline],
-		['a broken body', () => answer({ passages: 'none' })]
+		['a broken body', () => answer({ passages: 'none' })],
+		['an answer without passages', () => answer({})],
+		['a rank of 0', () => rankedBut({ vector: 0 })],
+		['a rank as text', () => rankedBut({ keyword: '1' })],
+		['a passage without a key', () => rankedBut({ key: undefined })]
 	])('plays a recorded search after %s', async (_, route) => {
 		routes.search = route;
 		const map = new StarMap(file);
@@ -346,7 +361,9 @@ describe('uploads', () => {
 		],
 		['the server fails', refusal(503, 'unavailable'), SKY_FAILED],
 		['the network fails', offline, SKY_FAILED],
-		['a vector is missing', () => embedded({ texts: [] }), SKY_FAILED]
+		['a vector is missing', () => embedded({ texts: [] }), SKY_FAILED],
+		['the answer has no vectors', () => answer({}), SKY_FAILED],
+		['the vectors are a number', () => answer({ vectors: 5 }), SKY_FAILED]
 	])('keeps the sky when %s', async (_, route, notice) => {
 		routes.embed = route;
 		const map = await uploaded();

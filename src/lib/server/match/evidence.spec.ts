@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EvidenceTier } from '$lib/data/portfolio-content';
-import { matchEventSchema } from '$lib/types/match';
+import { matchEventSchema } from '$lib/types/match-schemas';
 import { checkVerdict, type EvidenceChunk, type ProposedVerdict } from './evidence';
 
 const text = 'He built the “student” assistant\nand it’s used  daily — by many people with Python.';

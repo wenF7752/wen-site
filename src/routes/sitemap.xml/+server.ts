@@ -1,17 +1,14 @@
-import type { RequestHandler } from './$types.js'
+import { PAGES, SITE } from '$lib/seo/pages';
+import type { RequestHandler } from './$types.js';
 
-export const prerender = true
-
-const SITE = 'https://wenfang.dev'
+export const prerender = true;
 
 export const GET: RequestHandler = () => {
-	const lastmod = new Date().toISOString().split('T')[0]
-	const urls = [
-		{ loc: `${SITE}/`, changefreq: 'monthly', priority: '1.0' },
-		{ loc: `${SITE}/match`, changefreq: 'monthly', priority: '0.8' },
-		{ loc: `${SITE}/eval`, changefreq: 'monthly', priority: '0.8' },
-		{ loc: `${SITE}/map`, changefreq: 'monthly', priority: '0.8' }
-	]
+	const lastmod = new Date().toISOString().split('T')[0];
+	const urls = Object.entries(PAGES).map(([path, { priority }]) => ({
+		loc: `${SITE}${path}`,
+		priority
+	}));
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap-0.9">
@@ -20,18 +17,18 @@ ${urls
 		(u) => `	<url>
 		<loc>${u.loc}</loc>
 		<lastmod>${lastmod}</lastmod>
-		<changefreq>${u.changefreq}</changefreq>
+		<changefreq>monthly</changefreq>
 		<priority>${u.priority}</priority>
 	</url>`
 	)
 	.join('\n')}
 </urlset>
-`
+`;
 
 	return new Response(body, {
 		headers: {
 			'Content-Type': 'application/xml; charset=utf-8',
 			'Cache-Control': 'max-age=0, s-maxage=3600'
 		}
-	})
-}
+	});
+};

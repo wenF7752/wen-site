@@ -19,7 +19,7 @@
 
 ## Projects
 
-- [AI-Native Portfolio (this site)](https://wenfang.dev/): SvelteKit 2 + Svelte 5 runes + Tailwind v4. Includes a RAG chatbot using Moonshot Kimi (kimi-k3.1-pro) for generation and OpenAI text-embedding-3-small for retrieval. Also has a job description match agent that finds quoted evidence for each requirement and marks it holds, thin, or breaks. Meta-demonstration: built BY the AI workflow it showcases. Deployed to Vercel on Node.js 22.
+- [AI-Native Portfolio (this site)](https://wenfang.dev/): SvelteKit 2 + Svelte 5 runes + Tailwind v4. Includes a RAG chatbot using OpenAI gpt-6-luna for generation and OpenAI text-embedding-3-small for retrieval, searching recorded vectors in server memory. Also has a job description match agent that finds quoted evidence for each requirement and marks it holds, thin, or breaks. Meta-demonstration: built BY the AI workflow it showcases. Deployed to Vercel on Node.js 22.
 - [Omabite](https://omabite.food) — [source](https://github.com/wenF7752/Omakai): Wizard-driven dish picker for UberEats. Five short steps land you on one specific dish at one specific restaurant with reasoned "why this" and a deep link to order. Single SSE pipeline orchestrates Brave search, Apify menu scraping, and Kimi ranking, then validates the pick against the menu and allergens. Next.js 16, React 19, TypeScript, Zod 4.
 
 ## AI Workflow

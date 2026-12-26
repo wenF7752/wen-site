@@ -1,14 +1,11 @@
-import { createOpenAI } from '@ai-sdk/openai';
-import { APICallError, embedMany } from 'ai';
-import { env } from '$env/dynamic/private';
 import type { ContentChunk } from '$lib/data/portfolio-content';
 import { CATEGORY_LABELS } from '$lib/types/chat';
+import { embedTexts } from '../embedding';
+import { LogSafeError } from '../log-safe';
 import { getSupabaseClient } from '../supabase';
-import { LogSafeError, RUN_LIMITS } from './budget';
+import { RUN_LIMITS } from './budget';
 import type { EvidenceChunk } from './evidence';
 
-// The ingest script stores vectors of this model, so queries must use it too.
-const EMBEDDING_MODEL_ID = 'text-embedding-3-small';
 // Far below the run deadline of agent.ts, so a stalled database is not blamed on the AI service.
 const SEARCH_TIMEOUT_MS = 5000;
 
@@ -35,32 +32,12 @@ function toChunk({ id, content, metadata }: SearchRow): EvidenceChunk {
 	};
 }
 
-async function embedQueries(queries: string[], signal: AbortSignal): Promise<number[][]> {
-	const apiKey = env.OPENAI_API_KEY;
-	if (!apiKey) throw new LogSafeError('Missing OPENAI_API_KEY');
-
-	try {
-		const { embeddings } = await embedMany({
-			model: createOpenAI({ apiKey }).embedding(EMBEDDING_MODEL_ID),
-			values: queries,
-			maxRetries: 0,
-			abortSignal: signal
-		});
-		return embeddings;
-	} catch (err) {
-		// The provider error holds the request and response bodies, so only name and status go on.
-		const name = err instanceof Error ? err.name : 'unknown';
-		const status = APICallError.isInstance(err) ? ` ${err.statusCode}` : '';
-		throw new LogSafeError(`Embedding error: ${name}${status}`);
-	}
-}
-
 // One result list per query, in query order.
 export async function searchEvidence(
 	queries: string[],
 	signal: AbortSignal
 ): Promise<EvidenceChunk[][]> {
-	const embeddings = await embedQueries(queries, signal);
+	const embeddings = await embedTexts(queries, signal);
 	const supabase = getSupabaseClient();
 
 	const limit = new AbortController();
@@ -73,7 +50,7 @@ export async function searchEvidence(
 				const { data, error, status } = await supabase
 					.rpc('hybrid_search_documents', {
 						query_text: queries[i],
-						query_embedding: JSON.stringify(embedding),
+						query_embedding: JSON.stringify(Array.from(embedding)),
 						match_count: RUN_LIMITS.chunksPerSearch
 					})
 					.abortSignal(searchSignal);

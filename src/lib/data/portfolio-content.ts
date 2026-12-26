@@ -130,7 +130,7 @@ export const portfolioContent: ContentChunk[] = [
 		}
 	},
 	{
-		text: `The portfolio features a RAG-powered chatbot that demonstrates Retrieval-Augmented Generation in production. It uses Supabase pgvector for semantic search, OpenAI text-embedding-3-small for vectorization (1536-dimensional embeddings), and Moonshot Kimi (kimi-k3.1-pro) via an OpenAI-compatible API for response generation. Visitors can ask questions about Wen's experience and get grounded, accurate answers.`,
+		text: `The portfolio features a RAG-powered chatbot that demonstrates Retrieval-Augmented Generation in production. It embeds a typed question with OpenAI text-embedding-3-small, searches recorded passage vectors in server memory, and writes the answer with OpenAI gpt-6-luna. Visitors can ask questions about Wen's experience and get grounded, accurate answers.`,
 		metadata: {
 			source: 'projects',
 			category: 'projects',
@@ -169,7 +169,7 @@ export const portfolioContent: ContentChunk[] = [
 
 	// --- Technical Architecture: RAG Pipeline ---
 	{
-		text: `The RAG pipeline follows a precise flow: user message arrives via POST /api/chat, the server extracts the latest user message, enforces rate limiting (10 requests per minute per IP), validates message length (500 chars max) and conversation length (10 messages max). The query is then embedded using OpenAI text-embedding-3-small, and the embedding is used to search Supabase pgvector via a match_documents RPC function using cosine similarity.`,
+		text: `The RAG pipeline follows a precise flow: a user message arrives via POST /api/chat, the server enforces rate limiting (10 requests per minute per IP) and checks the message length (500 chars max). The question is embedded with OpenAI text-embedding-3-small, except for the questions that the site itself suggests, whose vectors are recorded ahead of time. The server compares that vector with the recorded vector of every passage in memory and keeps the five closest, with no database request. The model receives those passages and at most the last 10 messages of the conversation.`,
 		metadata: {
 			source: 'architecture',
 			category: 'projects',
@@ -178,7 +178,7 @@ export const portfolioContent: ContentChunk[] = [
 		}
 	},
 	{
-		text: `The agentic routing system classifies every incoming query into one of three paths before deciding how to respond. Path A handles greetings (detected via regex pattern matching for hi, hello, hey, etc.) and returns a canned welcome message with suggested follow-up questions, with no LLM call or embedding needed. Path B handles low-confidence queries where the top retrieval similarity score is below 0.25, returning a polite decline with dynamically generated follow-up suggestions, again with no LLM call. Path C handles medium and high confidence queries (similarity >= 0.25) by streaming an LLM response with full RAG context.`,
+		text: `Query routing sends every incoming question down one of three paths before anything answers it. Path A handles greetings (detected via regex pattern matching for hi, hello, hey, etc.) and returns a canned welcome message with suggested follow-up questions, with no LLM call or embedding needed. Path B handles low-confidence queries while the contact form is closed. These are queries where the top retrieval similarity score is below 0.25, and they get a polite decline with suggested follow-up questions, again with no LLM call. Path C handles medium and high confidence queries (similarity >= 0.25), and every question asked while the contact form is open, by streaming an LLM response grounded in the retrieved passages. The model has one tool, which opens a contact form. It drafts the email from that form, and code sends it only after the visitor approves it.`,
 		metadata: {
 			source: 'architecture',
 			category: 'projects',
@@ -187,7 +187,7 @@ export const portfolioContent: ContentChunk[] = [
 		}
 	},
 	{
-		text: `Confidence scoring is computed from the top similarity score returned by pgvector cosine search. A score of 0.45 or higher maps to high confidence, 0.25 to 0.45 maps to medium confidence, and below 0.25 maps to low confidence. This three-tier system prevents the LLM from hallucinating on off-topic questions (low confidence gets declined) while still providing helpful answers when context is available. Each response carries metadata including the confidence level, source categories, and optional suggested follow-up questions.`,
+		text: `Confidence scoring is computed from the top cosine similarity between the question and the passages. A score of 0.45 or higher maps to high confidence, 0.25 to 0.45 maps to medium confidence, and below 0.25 maps to low confidence. This three-tier system prevents the LLM from hallucinating on off-topic questions (low confidence gets declined unless the contact form is open) while still providing helpful answers when context is available. Each response carries metadata including the confidence level, source categories, and optional suggested follow-up questions.`,
 		metadata: {
 			source: 'architecture',
 			category: 'projects',
@@ -196,7 +196,7 @@ export const portfolioContent: ContentChunk[] = [
 		}
 	},
 	{
-		text: `The chat API uses the Vercel AI SDK's manual stream control via createUIMessageStream and createUIMessageStreamResponse. For greeting and low-confidence paths, the server constructs stream chunks manually (start, text-start, text-delta, text-end, finish) with message metadata attached. For LLM paths, it writes a start chunk with metadata, merges the streamText result (with sendStart and sendFinish disabled), waits for the LLM stream to complete, then writes its own finish chunk with metadata. This gives full control over what metadata reaches the client.`,
+		text: `The chat API writes the AI SDK's UI message stream itself and returns it with createUIMessageStreamResponse. Greetings and declined questions get fixed text, and model answers are streamed as they arrive from streamText over the OpenAI Responses API. Each stream starts with a chunk that carries the metadata and ends with a finish chunk that also reports a cut or failed answer. The model runs with reasoning effort none, an output limit of 800 tokens, a time limit of 30 seconds, and response storage turned off.`,
 		metadata: {
 			source: 'architecture',
 			category: 'projects',
@@ -207,7 +207,7 @@ export const portfolioContent: ContentChunk[] = [
 
 	// --- Technical Architecture: Database ---
 	{
-		text: `The database layer uses Supabase with the pgvector extension. A single documents table stores id (bigserial), content (text), metadata (jsonb with category, source, title, and evidence tier), embedding (vector with 1536 dimensions matching OpenAI text-embedding-3-small output), and created_at (timestamptz). An IVFFlat index with 100 lists on the embedding column using cosine_ops enables fast approximate nearest neighbor search. A match_documents RPC function performs the similarity search for the chat with configurable threshold and result count. The job match agent uses a hybrid_search_documents function that joins full-text keyword ranking with vector ranking by reciprocal rank fusion, and a match_usage table that keeps each day's spend and run count.`,
+		text: `The database layer uses Supabase with the pgvector extension. A single documents table stores id (bigserial), content (text), metadata (jsonb with category, source, title, and evidence tier), embedding (vector with 1536 dimensions matching OpenAI text-embedding-3-small output), and created_at (timestamptz). An IVFFlat index with 100 lists on the embedding column using cosine_ops enables fast approximate nearest neighbor search. The job match agent uses a hybrid_search_documents function that joins full-text keyword ranking with vector ranking by reciprocal rank fusion, and a match_usage table that keeps each day's spend and run count. The star map ranks a visitor's question against the same table. The chat reads no database, because it searches recorded vectors in server memory.`,
 		metadata: {
 			source: 'architecture',
 			category: 'projects',
@@ -254,7 +254,7 @@ export const portfolioContent: ContentChunk[] = [
 		}
 	},
 	{
-		text: `The portfolio chatbot's client-side implementation uses Svelte 5 runes exclusively with the Vercel AI SDK's Chat class. The Chat is typed with a generic UIMessage parameterized by ChatMessageMetadata (containing confidence level, source categories, and suggested follow-ups). A Zod schema validates incoming metadata. The UI renders confidence badges (color-coded green/yellow/red), clickable source chips that scroll to relevant page sections, and follow-up suggestion buttons. A thinking indicator shows labeled states ("Analyzing query..." then "Generating response...") derived from the chat status.`,
+		text: `The portfolio chatbot's client uses Svelte 5 runes and its own small reader of the answer stream, so the browser loads no AI SDK and no Zod. The chat window is a native popover that is already in the page HTML, and the message thread loads when the visitor first uses the question area on the first screen or opens the chat. The interface shows a confidence line, source links that scroll to page sections, and follow-up suggestion buttons. While it waits for the first words it shows three dots, and the visitor can stop an answer.`,
 		metadata: {
 			source: 'engineering',
 			category: 'projects',

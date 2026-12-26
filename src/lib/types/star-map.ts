@@ -1,7 +1,6 @@
 // Shapes of the recorded star map files and of the two map endpoints. Shared by the server,
 // the recorder and the map page, so it imports nothing server-only.
 
-import { z } from 'zod/v4';
 import type { EvidenceTier } from '$lib/data/portfolio-content';
 
 export const QUESTION_MAX_CHARS = 200;
@@ -64,6 +63,10 @@ export interface StarMapSamplesFile {
 	job: Sky;
 }
 
+export type MapEmbedRequest =
+	| { kind: 'question'; text: string }
+	| { kind: 'document'; texts: string[] };
+
 export interface RankedPassage {
 	key: string;
 	keyword: number | null;
@@ -84,67 +87,3 @@ export interface MapErrorBody {
 	code: MapErrorCode;
 	error: string;
 }
-
-const index = z.number().int().nonnegative();
-const rank = z.number().int().positive();
-const point = z.tuple([z.number(), z.number()]);
-const ranks = { keyword: rank.nullable(), vector: rank };
-
-const sky = z.object({
-	id: z.enum(['wen', 'alice', 'job', 'own']),
-	name: z.string(),
-	stars: z.array(
-		z.object({
-			key: z.string(),
-			title: z.string(),
-			tier: z.enum(['work', 'small', 'listed']).nullable(),
-			text: z.string(),
-			wide: point,
-			tall: point,
-			closest: z.array(z.object({ star: index, similarity: z.number() }))
-		})
-	),
-	near: z.array(z.tuple([index, index])),
-	searches: z.array(
-		z.object({
-			question: z.string(),
-			cited: index.nullable(),
-			hits: z.array(z.object({ star: index, ...ranks }))
-		})
-	)
-});
-
-export const starMapFileSchema: z.ZodType<StarMapFile> = z.object({
-	recordedOn: z.iso.date(),
-	wen: sky
-});
-
-export const starMapSamplesFileSchema: z.ZodType<StarMapSamplesFile> = z.object({
-	recordedOn: z.iso.date(),
-	alice: sky,
-	job: sky
-});
-
-const question = z.string().trim().min(1).max(QUESTION_MAX_CHARS);
-const passage = z.string().trim().min(1).max(PASSAGE_MAX_CHARS);
-
-export const mapSearchRequestSchema: z.ZodType<{ question: string }> = z.object({ question });
-
-// The kind tells the two apart, because only a document is charged to the daily amount.
-export const mapEmbedRequestSchema: z.ZodType<
-	{ kind: 'question'; text: string } | { kind: 'document'; texts: string[] }
-> = z.discriminatedUnion('kind', [
-	z.object({ kind: z.literal('question'), text: question }),
-	z.object({
-		kind: z.literal('document'),
-		texts: z.array(passage).min(1).max(DOCUMENT_MAX_PASSAGES)
-	})
-]);
-
-export const mapSearchResponseSchema: z.ZodType<MapSearchResponse> = z.object({
-	passages: z.array(z.object({ key: z.string(), ...ranks }))
-});
-
-export const mapEmbedResponseSchema: z.ZodType<MapEmbedResponse> = z.object({
-	vectors: z.base64()
-});

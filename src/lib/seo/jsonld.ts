@@ -1,20 +1,20 @@
-import { projects, type Project } from '$lib/data/projects'
+import { projects, type Project } from '$lib/data/projects';
+import { SITE } from '$lib/seo/pages';
 
-const SITE = 'https://wenfang.dev'
-const PERSON_ID = `${SITE}/#person`
-const WEBSITE_ID = `${SITE}/#website`
-const PROFILE_ID = `${SITE}/#profile`
-const PROJECTS_ID = `${SITE}/#projects`
+const PERSON_ID = `${SITE}/#person`;
+const WEBSITE_ID = `${SITE}/#website`;
+const PROFILE_ID = `${SITE}/#profile`;
+const PROJECTS_ID = `${SITE}/#projects`;
 
 const APP_CATEGORIES: Record<string, string> = {
 	'AI-Native Portfolio': 'DeveloperApplication',
 	Omabite: 'LifestyleApplication'
-}
+};
 
 function projectToListItem(project: Project, index: number) {
-	const isThisSite = project.link === '#' || project.title === 'AI-Native Portfolio'
-	const canonicalUrl = isThisSite ? `${SITE}/` : (project.liveUrl ?? project.link)
-	const sourceUrl = !isThisSite && project.liveUrl ? project.link : undefined
+	const isThisSite = project.link === '#' || project.title === 'AI-Native Portfolio';
+	const canonicalUrl = isThisSite ? `${SITE}/` : (project.liveUrl ?? project.link);
+	const sourceUrl = !isThisSite && project.liveUrl ? project.link : undefined;
 
 	return {
 		'@type': 'ListItem',
@@ -30,7 +30,7 @@ function projectToListItem(project: Project, index: number) {
 			author: { '@id': PERSON_ID },
 			keywords: project.tags.join(', ')
 		}
-	}
+	};
 }
 
 const graph = {
@@ -77,8 +77,7 @@ const graph = {
 			'@id': WEBSITE_ID,
 			url: `${SITE}/`,
 			name: 'Wen Fang',
-			description:
-				'Personal site of Wen Fang. Projects and AI-native development workflow.',
+			description: 'Personal site of Wen Fang. Projects and AI-native development workflow.',
 			publisher: { '@id': PERSON_ID },
 			inLanguage: 'en-US'
 		},
@@ -101,8 +100,8 @@ const graph = {
 			itemListElement: projects.map(projectToListItem)
 		}
 	]
-}
+};
 
 // Pre-stringified at module load. JSON.stringify never emits `</`, so safe to
 // drop directly inside a <script type="application/ld+json"> block.
-export const homepageJsonLd: string = JSON.stringify(graph)
+export const homepageJsonLd: string = JSON.stringify(graph);
