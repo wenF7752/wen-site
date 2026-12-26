@@ -1,17 +1,12 @@
-// The server side of the star map: star keys, embeddings, the ranked search and the daily charge.
+// The server side of the star map: star keys, the ranked search and the daily charge.
 
 import { createHash } from 'node:crypto';
-import { createOpenAI } from '@ai-sdk/openai';
-import { APICallError, embedMany } from 'ai';
-import { env } from '$env/dynamic/private';
 import type { RankedPassage } from '$lib/types/star-map';
-import { LogSafeError } from '../match/budget';
+import { LogSafeError } from '../log-safe';
 import { getSupabaseClient } from '../supabase';
 
 export const DAILY_CAP_MICROS = 500_000;
 
-// The ingest script stores vectors of this model, so questions and documents must use it too.
-const EMBEDDING_MODEL_ID = 'text-embedding-3-small';
 // The model costs $0.02 per million tokens, which is 50 tokens per micro-dollar. A token covers
 // at least one UTF-8 byte, so the byte count bounds the price from above.
 const BYTES_PER_MICRO = 50;
@@ -50,27 +45,6 @@ export function mapDatabase(): MapDatabase {
 // Row ids change on each ingest, so a star is known by its text.
 export function passageKey(text: string): string {
 	return createHash('sha256').update(text).digest('hex').slice(0, 16);
-}
-
-// One vector per text, in the order of the texts.
-export async function embedTexts(texts: string[], signal: AbortSignal): Promise<Float32Array[]> {
-	const apiKey = env.OPENAI_API_KEY;
-	if (!apiKey) throw new LogSafeError('Missing OPENAI_API_KEY');
-
-	try {
-		const { embeddings } = await embedMany({
-			model: createOpenAI({ apiKey }).embedding(EMBEDDING_MODEL_ID),
-			values: texts,
-			maxRetries: 0,
-			abortSignal: signal
-		});
-		return embeddings.map((embedding) => Float32Array.from(embedding));
-	} catch (err) {
-		// The provider error holds the request and response bodies, so only name and status go on.
-		const name = err instanceof Error ? err.name : 'unknown';
-		const status = APICallError.isInstance(err) ? ` ${err.statusCode}` : '';
-		throw new LogSafeError(`Embedding error: ${name}${status}`);
-	}
 }
 
 async function callDatabase(

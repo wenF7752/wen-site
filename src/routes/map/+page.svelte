@@ -3,6 +3,7 @@
 	import SearchRanks from '$lib/components/map/SearchRanks.svelte';
 	import SkyStage from '$lib/components/map/SkyStage.svelte';
 	import UploadDialog from '$lib/components/map/UploadDialog.svelte';
+	import QuestionField from '$lib/components/ui/QuestionField.svelte';
 	import mapFile from '$lib/data/star-map.json';
 	import { footerText, searchView } from '$lib/map/sky-view';
 	import { StarMap } from '$lib/map/star-map.svelte';
@@ -85,31 +86,11 @@
 		if (file) take(file);
 	}
 
-	function ask(event: SubmitEvent) {
-		event.preventDefault();
-		if (!uploading) follow(() => map.ask(question));
-	}
-
-	function enter(event: KeyboardEvent & { currentTarget: HTMLTextAreaElement }) {
-		if (event.key !== 'Enter' || event.isComposing) return;
-		event.preventDefault();
-		event.currentTarget.form?.requestSubmit();
-	}
-
 	function confirm() {
 		pasting = false;
 		follow(() => map.confirm());
 	}
 </script>
-
-<svelte:head>
-	<title>Star map | Wen Fang</title>
-	<meta
-		name="description"
-		content="Watch keyword search and vector search look for the same answer on a star map of Wen Fang's work, or drop your own file and see its passages become stars."
-	/>
-	<link rel="canonical" href="https://wenfang.dev/map" />
-</svelte:head>
 
 <svelte:window
 	ondragenter={drag}
@@ -200,40 +181,16 @@
 		{#if together}
 			<p class="headline py-2.5">{sky.name} meets Wen's work</p>
 		{:else}
-			<form
-				class="flex items-end gap-4 border-b border-white/15 focus-within:border-brand-sky"
-				onsubmit={ask}
-			>
-				<div class="field headline" class:long={question.length > 42} data-value={question}>
-					<textarea
-						rows="1"
-						aria-label="Your question"
-						maxlength={QUESTION_MAX_CHARS}
-						autocomplete="off"
-						placeholder={prompt}
-						bind:value={question}
-						onkeydown={enter}
-					></textarea>
-				</div>
-				<button
-					type="submit"
-					class="mb-3 grid size-13 flex-none place-items-center rounded-full bg-surface-50 text-surface-950 transition-transform hover:scale-108 active:scale-94 motion-reduce:transition-none"
-					aria-label="Search"
-					aria-disabled={uploading}
-				>
-					<svg
-						width="22"
-						height="22"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2.6"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg
-					>
-				</button>
-			</form>
+			<QuestionField
+				bind:value={question}
+				label="Your question"
+				placeholder={prompt}
+				maxlength={QUESTION_MAX_CHARS}
+				submitLabel="Search"
+				size="display"
+				disabled={uploading}
+				onsubmit={(text) => follow(() => map.ask(text))}
+			/>
 		{/if}
 
 		<div class="mt-2 flex flex-wrap items-center gap-x-6 text-sm">
@@ -347,37 +304,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	/* The hidden copy of the text gives the field its height. */
-	.field {
-		display: grid;
-		flex: 1;
-		min-width: 0;
-	}
-
-	.field::after,
-	.field textarea {
-		grid-area: 1 / 1;
-		min-width: 0;
-		padding: 10px 0 12px;
-	}
-
-	.field::after {
-		content: attr(data-value) ' ';
-		visibility: hidden;
-		white-space: pre-wrap;
-	}
-
-	.field textarea {
-		overflow: hidden;
-		resize: none;
-		/* Forced colours paint it, and elsewhere the line under the form marks the focus. */
-		outline: 2px solid transparent;
-	}
-
-	.field textarea::placeholder {
-		color: var(--color-surface-500);
-	}
-
 	/* The sky has no drag state of its own. */
 	.dragging :global(.sky)::before {
 		background:
@@ -387,12 +313,6 @@
 
 	.dragging :global(.star) {
 		opacity: 0.25;
-	}
-
-	@media (min-width: 768px) {
-		.field.long {
-			font-size: clamp(26px, 3.1vw, 42px);
-		}
 	}
 
 	@media (max-width: 767px) {

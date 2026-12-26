@@ -3,14 +3,12 @@
 // message reaches the log.
 
 import { json } from '@sveltejs/kit';
-import { chargeDocument, embedTexts, mapDatabase } from '$lib/server/map/search';
-import { LogSafeError } from '$lib/server/match/budget';
+import { embedTexts } from '$lib/server/embedding';
+import { safeReason } from '$lib/server/log-safe';
+import { chargeDocument, mapDatabase } from '$lib/server/map/search';
 import { checkRate } from '$lib/server/rate-limit';
-import {
-	mapEmbedRequestSchema,
-	type MapEmbedResponse,
-	type MapErrorBody
-} from '$lib/types/star-map';
+import type { MapEmbedResponse, MapErrorBody } from '$lib/types/star-map';
+import { mapEmbedRequestSchema } from '$lib/types/star-map-schemas';
 import type { RequestHandler } from './$types';
 
 // Questions count in the same bucket as those of /api/map/search.
@@ -57,10 +55,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 		const bytes = vectors.map((v) => Buffer.from(v.buffer, v.byteOffset, v.byteLength));
 		return json({ vectors: Buffer.concat(bytes).toString('base64') } satisfies MapEmbedResponse);
 	} catch (err) {
-		// Only a LogSafeError message is known to hold no visitor text.
-		const reason =
-			err instanceof LogSafeError ? err.message : err instanceof Error ? err.name : 'unknown';
-		console.error('[map] embed failed:', reason);
+		console.error('[map] embed failed:', safeReason(err));
 		const body: MapErrorBody = { code: 'unavailable', error: 'Embedding is not available.' };
 		return json(body, { status: 503 });
 	}

@@ -1,34 +1,12 @@
-import { APICallError } from 'ai';
-import { MockEmbeddingModelV3 } from 'ai/test';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LogSafeError } from '../match/budget';
+import { LogSafeError } from '../log-safe';
 import { createTestDb } from '../match/pglite-rpc';
-import {
-	chargeDocument,
-	embedTexts,
-	mapDatabase,
-	passageKey,
-	rankDocuments,
-	type MapDatabase
-} from './search';
+import { chargeDocument, mapDatabase, passageKey, rankDocuments, type MapDatabase } from './search';
 
 let db: Awaited<ReturnType<typeof createTestDb>>;
-let model: MockEmbeddingModelV3;
-let modelId: string;
 let createClient: () => unknown;
 
 vi.mock('../supabase', () => ({ getSupabaseClient: () => createClient() }));
-vi.mock('$env/dynamic/private', () => ({ env: { OPENAI_API_KEY: 'test-key' } }));
-vi.mock('@ai-sdk/openai', () => ({
-	createOpenAI: () => ({
-		embedding: (id: string) => {
-			modelId = id;
-			return model;
-		}
-	})
-}));
-
-const signal = new AbortController().signal;
 
 /** A vector that is zero after the given values. */
 const vector = (...values: number[]) => {
@@ -88,38 +66,6 @@ describe('passageKey', () => {
 		expect(passageKey('abc')).toBe('ba7816bf8f01cfea');
 		expect(passageKey('abc')).toBe(passageKey('abc'));
 		expect(passageKey('abc ')).not.toBe(passageKey('abc'));
-	});
-});
-
-describe('embedTexts', () => {
-	it('gives one vector per text, in order', async () => {
-		model = new MockEmbeddingModelV3({
-			maxEmbeddingsPerCall: 200,
-			doEmbed: async ({ values }) => ({
-				embeddings: values.map((value) => [Number(value)]),
-				warnings: []
-			})
-		});
-		const texts = ['3', '1', '2'];
-		expect(await embedTexts(texts, signal)).toEqual(texts.map((t) => Float32Array.of(Number(t))));
-		expect(modelId).toBe('text-embedding-3-small');
-	});
-
-	it('keeps the text out of a provider failure', async () => {
-		model = new MockEmbeddingModelV3({
-			doEmbed: async () => {
-				throw new APICallError({
-					message: 'bad input: SECRET',
-					url: 'https://example.test',
-					requestBodyValues: { input: 'SECRET' },
-					statusCode: 500
-				});
-			}
-		});
-		const error: Error = await embedTexts(['SECRET'], signal).catch((err) => err);
-		expect(error).toBeInstanceOf(LogSafeError);
-		expect(error.message).toBe('Embedding error: AI_APICallError 500');
-		expect(error.cause).toBeUndefined();
 	});
 });
 

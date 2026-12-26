@@ -1,43 +1,22 @@
 <script lang="ts">
-	import { reveal } from '$lib/actions/reveal';
-	import SearchRanks from '$lib/components/map/SearchRanks.svelte';
-	import SkyStage from '$lib/components/map/SkyStage.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	// Wen's recording only. The samples and the vector files stay out of the homepage bundle.
-	import mapFile from '$lib/data/star-map.json';
-	import { searchView, starId, type Phase, type Scene } from '$lib/map/sky-view';
-	import type { StarMapFile } from '$lib/types/star-map';
-
-	// TypeScript reads the JSON points as `number[]`. The data spec checks the file against the schema.
-	const { wen } = mapFile as unknown as StarMapFile;
-	const search = wen.searches[0];
-	const scene: Scene = {
-		sky: wen,
-		search,
-		beside: null,
-		mode: 'merged',
-		selectedId: starId(wen.id, search.cited ?? search.hits[0].star)
-	};
-	const view = searchView(scene);
-
-	let phase = $state<Phase>('asked'); // the stage moves it forward
+	import LazyStage from '$lib/components/ui/LazyStage.svelte';
 </script>
 
-<section id="map" class="relative py-24 md:py-32" aria-label="Star map">
-	<div class="reveal motion-reduce:transition-none" use:reveal>
-		<div class="mx-auto max-w-7xl px-6">
-			<h2
-				class="text-[clamp(26px,4.6vw,60px)] leading-[1.1] font-extrabold tracking-[-0.035em] text-balance text-surface-50"
-			>
-				{search.question}
-			</h2>
+<section id="map" class="border-t border-white/10 py-28 md:py-40" aria-label="Star map">
+	<div class="mx-auto mb-12 flex max-w-7xl flex-wrap items-end justify-between gap-6 px-6 md:px-14">
+		<div>
+			<h2 class="max-w-[20em] text-balance">Watch two searches look for the answer.</h2>
+			<p class="mt-4 text-[15px] text-surface-400">
+				One recorded question, searched by keyword and by vector
+			</p>
 		</div>
-		<SkyStage {scene} bind:phase />
-		<div class="mx-auto max-w-7xl px-6">
-			<SearchRanks {view} {phase} mode={scene.mode} />
-			<div class="mt-9">
-				<Button href="/map">Ask your own question</Button>
-			</div>
-		</div>
+		<Button href="/map">Ask your own question</Button>
 	</div>
+
+	<!-- From 55rem on, the height of the sky follows the height of the screen. -->
+	<LazyStage
+		load={() => import('$lib/components/map/MapDemo.svelte')}
+		class="min-h-[51rem] min-[40rem]:min-h-[48rem] min-[55rem]:min-h-[calc(clamp(380px,min(54vh,100vh-480px),600px)+16rem)] min-[64rem]:min-h-[calc(clamp(380px,min(54vh,100vh-480px),600px)+12rem)]"
+	/>
 </section>

@@ -1,8 +1,10 @@
 import { MockLanguageModelV3 } from 'ai/test';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { matchEventSchema, MAX_REQUIREMENTS, type MatchEvent } from '$lib/types/match';
+import { MAX_REQUIREMENTS, type MatchEvent } from '$lib/types/match';
+import { matchEventSchema } from '$lib/types/match-schemas';
+import { LogSafeError } from '../log-safe';
 import { runMatch } from './agent';
-import { costMicros, extractWorstCaseMicros, judgeWorstCaseMicros, LogSafeError } from './budget';
+import { costMicros, extractWorstCaseMicros, judgeWorstCaseMicros } from './budget';
 import type { EvidenceChunk } from './evidence';
 
 type Options = Parameters<MockLanguageModelV3['doGenerate']>[0];

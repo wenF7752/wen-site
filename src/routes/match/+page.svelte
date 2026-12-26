@@ -217,15 +217,6 @@
 	});
 </script>
 
-<svelte:head>
-	<title>JD match | Wen Fang</title>
-	<meta
-		name="description"
-		content="Paste a job description and see which requirements Wen Fang's work supports, with quoted sources, and where there is no evidence."
-	/>
-	<link rel="canonical" href="https://wenfang.dev/match" />
-</svelte:head>
-
 <div class="match">
 	<div class="mx-auto max-w-7xl px-6 pt-14 pb-16 md:px-14">
 		<!-- Phones stack the label over the buttons, so a longer label does not move the headline. -->

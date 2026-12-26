@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { reveal } from '$lib/actions/reveal';
-	import GateStage from '$lib/components/eval/GateStage.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
-	// The summary only. The answers file stays out of the homepage bundle.
-	import summaryFile from '$lib/data/eval-gate.json';
-	import type { EvalGateSummary } from '$lib/types/eval-gate';
-
-	// TypeScript reads the JSON strings as `string`. The data spec checks the file against its schema.
-	const summary = summaryFile as EvalGateSummary;
+	import LazyStage from '$lib/components/ui/LazyStage.svelte';
 </script>
 
-<section id="eval" class="relative py-24 md:py-32" aria-label="Eval gate">
-	<!-- The side padding is the room the gate reaches into. -->
-	<div class="reveal mx-auto max-w-7xl px-6 motion-reduce:transition-none" use:reveal>
-		<GateStage {summary} />
+<section id="eval" class="border-t border-white/10 py-28 md:py-40" aria-label="Eval gate">
+	<div class="mx-auto mb-12 flex max-w-7xl flex-wrap items-end justify-between gap-6 px-6 md:px-14">
+		<div>
+			<h2 class="max-w-[20em] text-balance">A new model must pass this gate first.</h2>
+			<p class="mt-4 text-[15px] text-surface-400">Recorded answers of two models</p>
+		</div>
 		<Button href="/eval">See every answer</Button>
 	</div>
+
+	<LazyStage
+		load={() => import('$lib/components/eval/GateDemo.svelte')}
+		class="min-h-[49rem] min-[40rem]:min-h-[44rem] min-[64rem]:min-h-[42rem]"
+	/>
 </section>

@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { matchEmailSchema, type MatchEvent } from '$lib/types/match';
+import { emailSendSchema } from '$lib/types/email-schemas';
+import type { MatchEvent } from '$lib/types/match';
+import { matchEventSchema } from '$lib/types/match-schemas';
 import {
 	applyEvent,
 	buildDraft,
@@ -185,10 +187,51 @@ describe('buildDraft', () => {
 			const body = buildDraft(view, { name: '', company: '' });
 			expect(body.length).toBeLessThan(4000);
 			expect(
-				matchEmailSchema.safeParse({ ...contact, email: 'ada@acme.com', intent: 'Role', body })
+				emailSendSchema.safeParse({ ...contact, email: 'ada@acme.com', intent: 'Role', body })
 					.success
 			).toBe(true);
 		}
+	});
+});
+
+describe('event lines', () => {
+	const at = 1;
+	const start = { type: 'step-start', at, id: 's1', kind: 'read', label: 'R', requirementId: null };
+	const judged = verdict('r1', 'holds', 'RAG assistant');
+	const items = [{ id: 'r1', label: 'Retrieval' }];
+
+	it.each([
+		['step-start without a requirement', start],
+		['step-start of a requirement', { ...start, kind: 'judge', requirementId: 'r1' }],
+		['step-end', { type: 'step-end', at, id: 's1' }],
+		['requirements', { type: 'requirements', at, items }],
+		['verdict', judged],
+		['verdict without a quote', verdict('r1', 'breaks', null)],
+		['unchecked', { type: 'unchecked', at, requirementId: 'r1' }],
+		['rejected', { type: 'rejected', at, reason: 'not-a-jd' }],
+		['fallback', { type: 'fallback', at, reason: 'database' }],
+		['end', { type: 'end', at }]
+	])('accepts %s, as the schema does', (_name, event) => {
+		const line = JSON.stringify(event);
+		expect(parseRecording(line)).toEqual([event]);
+		expect(matchEventSchema.safeParse(JSON.parse(line)).success).toBe(true);
+	});
+
+	it.each([
+		['a missing `at`', { type: 'end' }],
+		['`at` as text', { type: 'end', at: '1' }],
+		['an unknown type', { type: 'score', at }],
+		['an unknown verdict', { ...judged, verdict: 'maybe' }],
+		['a missing quote', { ...judged, quote: undefined }],
+		['an item without a label', { type: 'requirements', at, items: [{ id: 'r1' }] }],
+		['a number in the searches', { ...judged, searches: ['query', 2] }],
+		['another reason', { type: 'fallback', at, reason: 'other' }],
+		['null', null],
+		['a bare number', 5]
+	])('refuses %s, as the schema does', (_name, event) => {
+		const line = JSON.stringify(event);
+		expect(() => parseRecording(line)).toThrow('not a match event');
+		expect(matchEventSchema.safeParse(JSON.parse(line)).success).toBe(false);
 	});
 });
 

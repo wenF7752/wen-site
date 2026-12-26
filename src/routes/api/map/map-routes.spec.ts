@@ -5,7 +5,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import mapFile from '$lib/data/star-map.json';
 import { createTestDb } from '$lib/server/match/pglite-rpc';
 import type { MapDatabase } from '$lib/server/map/search';
-import { mapEmbedResponseSchema, mapSearchResponseSchema } from '$lib/types/star-map';
+import { mapEmbedResponseSchema, mapSearchResponseSchema } from '$lib/types/star-map-schemas';
 import { POST as embed } from './embed/+server';
 import { POST as search } from './search/+server';
 

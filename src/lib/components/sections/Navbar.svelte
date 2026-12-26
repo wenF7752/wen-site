@@ -1,82 +1,60 @@
 <script lang="ts">
-	import Button from '../ui/Button.svelte';
+	const links = [
+		{ href: '/#ai-workflow', label: 'AI Workflow' },
+		{ href: '/#projects', label: 'Projects' },
+		{ href: '/#contact', label: 'Contact' }
+	];
+	const link =
+		'flex min-h-11 items-center text-[15px] text-fg-secondary transition-colors hover:text-brand-primary motion-reduce:transition-none';
 
-	let isMenuOpen = $state(false);
-
-	const toggleMenu = () => (isMenuOpen = !isMenuOpen);
+	let menu: HTMLUListElement;
 </script>
 
-<nav class="glass-nav">
-	<div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-14">
-		<a href="/" class="text-lg font-extrabold tracking-tight text-surface-50">
+<nav class="sticky top-0 z-50 h-16 border-b border-white/10 bg-surface-950">
+	<div class="mx-auto flex h-full max-w-7xl items-center justify-between px-6 md:px-14">
+		<a href="/" class="flex min-h-11 items-center text-lg font-bold tracking-tight text-surface-50">
 			WEN<span class="text-brand-primary">.</span>
 		</a>
 
-		<!-- Desktop Nav -->
-		<div class="hidden items-center gap-2 md:flex">
-			<a
-				href="/#ai-workflow"
-				class="rounded-lg px-3.5 py-2 text-sm font-medium text-fg-secondary transition-colors hover:bg-white/[0.03] hover:text-surface-50"
-				>AI Workflow</a
-			>
-			<a
-				href="/#projects"
-				class="rounded-lg px-3.5 py-2 text-sm font-medium text-fg-secondary transition-colors hover:bg-white/[0.03] hover:text-surface-50"
-				>Projects</a
-			>
-			<Button variant="outline" href="/#contact">Contact</Button>
-		</div>
+		<ul class="hidden gap-8 md:flex">
+			{#each links as { href, label } (href)}
+				<li><a {href} class={link}>{label}</a></li>
+			{/each}
+		</ul>
 
-		<!-- Mobile Toggle -->
-		<button class="p-2 text-surface-400 md:hidden" onclick={toggleMenu} aria-label="Toggle Menu">
-			{#if isMenuOpen}
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg
-				>
-			{:else}
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="24"
-					height="24"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line
-						x1="4"
-						x2="20"
-						y1="18"
-						y2="18"
-					/></svg
-				>
-			{/if}
-		</button>
-	</div>
-
-	<!-- Mobile Menu Overlay -->
-	{#if isMenuOpen}
-		<div
-			class="fixed inset-0 top-20 z-40 flex flex-col gap-6 border-t border-white/5 bg-surface-950/95 p-8 backdrop-blur-xl md:hidden"
+		<button
+			type="button"
+			class="-mr-2.5 grid size-11 cursor-pointer place-items-center rounded-[10px] text-fg-secondary md:hidden"
+			popovertarget="site-menu"
+			aria-label="Toggle menu"
 		>
-			<a href="/#ai-workflow" class="text-2xl font-bold text-surface-50" onclick={toggleMenu}
-				>AI Workflow</a
+			<svg
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				aria-hidden="true"
 			>
-			<a href="/#projects" class="text-2xl font-bold text-surface-50" onclick={toggleMenu}
-				>Projects</a
-			>
-			<Button variant="primary" href="/#contact" class="w-full py-4 text-xl" onclick={toggleMenu}
-				>Contact</Button
-			>
-		</div>
-	{/if}
+				<path d="M4 6h16M4 12h16M4 18h16" />
+			</svg>
+		</button>
+
+		<!-- No display class here: it would show the closed popover. -->
+		<ul
+			bind:this={menu}
+			id="site-menu"
+			popover
+			class="top-16 right-0 bottom-auto left-0 w-full border-b border-white/10 bg-surface-950 px-6 py-2 md:hidden"
+		>
+			{#each links as { href, label } (href)}
+				<li>
+					<!-- A link to a section of this page leaves the menu open unless the menu closes itself. -->
+					<a {href} class={link} onclick={() => menu.hidePopover()}>{label}</a>
+				</li>
+			{/each}
+		</ul>
+	</div>
 </nav>

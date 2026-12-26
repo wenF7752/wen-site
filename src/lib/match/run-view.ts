@@ -1,12 +1,7 @@
 // Turns match events into what the page draws. It runs in the browser.
 
-import {
-	matchEventSchema,
-	type FallbackReason,
-	type MatchEvent,
-	type StepKind,
-	type Verdict
-} from '$lib/types/match';
+import { readLines } from '$lib/stream/lines';
+import type { FallbackReason, MatchEvent, StepKind, Verdict } from '$lib/types/match';
 
 export type RowState = 'waiting' | Verdict | 'unchecked';
 
@@ -176,7 +171,7 @@ const DRAFT_SECTIONS: { verdict: Verdict; title: string }[] = [
 	{ verdict: 'breaks', title: 'No evidence found:' }
 ];
 
-// Keeps the draft inside the body limit of `matchEmailSchema`.
+// Keeps the draft inside the body limit of `emailSendSchema`.
 const MAX_DRAFT_CHARS = 3999;
 
 export function buildDraft(view: RunView, contact: { name: string; company: string }): string {
@@ -203,8 +198,60 @@ export function buildDraft(view: RunView, contact: { name: string; company: stri
 		.slice(0, MAX_DRAFT_CHARS);
 }
 
+type Check = (value: unknown) => boolean;
+
+const isString: Check = (value) => typeof value === 'string';
+const isNullableString: Check = (value) => value === null || isString(value);
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === 'object' && value !== null && !Array.isArray(value);
+const isOneOf =
+	(...allowed: unknown[]): Check =>
+	(value) =>
+		allowed.includes(value);
+const isListOf =
+	(check: Check): Check =>
+	(value) =>
+		Array.isArray(value) && value.every(check);
+
+// The fields of each event beside `type` and `at`. They match `matchEventSchema`, which the page
+// does not import so that the validation library stays out of its bundle.
+const EVENT_FIELDS: Record<MatchEvent['type'], Record<string, Check>> = {
+	'step-start': {
+		id: isString,
+		kind: isOneOf('read', 'search', 'retry', 'judge', 'check'),
+		label: isString,
+		requirementId: isNullableString
+	},
+	'step-end': { id: isString },
+	requirements: {
+		items: isListOf((item) => isRecord(item) && isString(item.id) && isString(item.label))
+	},
+	verdict: {
+		requirementId: isString,
+		verdict: isOneOf('holds', 'thin', 'breaks'),
+		quote: isNullableString,
+		evidenceTitle: isNullableString,
+		reason: isString,
+		searches: isListOf(isString)
+	},
+	unchecked: { requirementId: isString },
+	rejected: { reason: isOneOf('not-a-jd') },
+	fallback: { reason: isOneOf('budget', 'ai', 'database') },
+	end: {}
+};
+
+function isMatchEvent(value: unknown): value is MatchEvent {
+	if (!isRecord(value) || !Number.isFinite(value.at)) return false;
+	const { type } = value;
+	if (typeof type !== 'string' || !Object.hasOwn(EVENT_FIELDS, type)) return false;
+	const fields = Object.entries(EVENT_FIELDS[type as MatchEvent['type']]);
+	return fields.every(([field, check]) => check(value[field]));
+}
+
 function parseEvent(line: string): MatchEvent {
-	return matchEventSchema.parse(JSON.parse(line));
+	const value: unknown = JSON.parse(line);
+	if (!isMatchEvent(value)) throw new Error('The run has a line that is not a match event.');
+	return value;
 }
 
 function closesRun({ type }: MatchEvent): boolean {
@@ -212,29 +259,12 @@ function closesRun({ type }: MatchEvent): boolean {
 }
 
 export async function* readRun(response: Response): AsyncIterable<MatchEvent> {
-	if (!response.body) throw new Error('The run has no response body.');
-	const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-	let buffered = '';
-	try {
-		for (let done = false; !done; ) {
-			const chunk = await reader.read();
-			done = chunk.done;
-			// The newline added at the end flushes a last line that has none.
-			buffered += chunk.value ?? '\n';
-			const lines = buffered.split('\n');
-			buffered = lines.pop() ?? '';
-			for (const line of lines) {
-				if (!line.trim()) continue;
-				const event = parseEvent(line);
-				yield event;
-				if (closesRun(event)) return;
-			}
-		}
-		throw new Error('The run ended without a closing event.');
-	} finally {
-		// A failed stream rejects here with the error that `read` already threw.
-		await reader.cancel().catch(() => {});
+	for await (const line of readLines(response)) {
+		const event = parseEvent(line);
+		yield event;
+		if (closesRun(event)) return;
 	}
+	throw new Error('The run ended without a closing event.');
 }
 
 export function parseRecording(source: string): MatchEvent[] {

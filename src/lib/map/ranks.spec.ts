@@ -78,6 +78,12 @@ describe('closestStars', () => {
 		]);
 	});
 
+	it('returns as many as asked for', () => {
+		const closest = closestStars(question, similar(0.25, 0.75, 0, 1, 0.5, 0.125), 5);
+
+		expect(closest.map((entry) => entry.star)).toEqual([3, 1, 4, 0, 5]);
+	});
+
 	it('returns every star when there are fewer than 3', () => {
 		expect(closestStars(question, similar(0.25, 0.75)).map((entry) => entry.star)).toEqual([1, 0]);
 	});

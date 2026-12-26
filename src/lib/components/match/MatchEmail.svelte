@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { tick } from 'svelte';
+	import { invalidContactFields, isBodyValid, trimmed } from '$lib/email/contact';
 	import { buildDraft, type RunView } from '$lib/match/run-view';
-	import { matchEmailSchema } from '$lib/types/match';
+	import type { EmailContact } from '$lib/types/email';
+	import ContactFields, { CONTROL } from '../email/ContactFields.svelte';
 	import Button from '../ui/Button.svelte';
 
 	type Props = { view: RunView };
@@ -10,56 +12,35 @@
 
 	const uid = $props.id();
 
-	const FIELDS = [
-		{ key: 'name', label: 'Your name', type: 'text', autocomplete: 'name', max: 100 },
-		{ key: 'email', label: 'Your email', type: 'email', autocomplete: 'email', max: 100 },
-		{ key: 'company', label: 'Company', type: 'text', autocomplete: 'organization', max: 100 },
-		{ key: 'intent', label: 'Role you are hiring for', type: 'text', autocomplete: 'off', max: 500 }
-	] as const;
-
-	const HINTS: Record<string, string> = {
-		name: 'Enter your name.',
-		email: 'Enter a valid email address.',
-		company: 'Enter your company.',
-		intent: 'Enter the role.',
-		body: 'Write a message of at least 20 characters, in English.'
-	};
+	const LABELS = { company: 'Company', intent: 'Role you are hiring for' };
+	const HINTS = { company: 'Enter your company.', intent: 'Enter the role.' };
 
 	const NOT_CONFIRMED = 'The send could not be confirmed. Please try again.';
-
-	const CONTROL =
-		'w-full rounded-lg border border-surface-600 bg-surface-950 px-3.5 py-2.5 text-base text-surface-50 focus:border-brand-primary focus:outline-2 focus:outline-brand-primary aria-invalid:border-orange-400';
+	// A little above the 60 seconds that a route may take.
+	const REQUEST_LIMIT_MS = 65_000;
 
 	let open = $state(false);
-	let contact = $state({ name: '', email: '', company: '', intent: '' });
+	let contact = $state<EmailContact>({ name: '', email: '', company: '', intent: '' });
+	let fields = $state<ContactFields>();
 	// The draft follows the name and company until the visitor edits it.
 	let editedBody = $state<string | null>(null);
 	const body = $derived(editedBody ?? buildDraft(view, contact));
 	let status = $state<'idle' | 'sending' | 'sent'>('idle');
 	let tried = $state(false);
 	let failure = $state('');
+	let confirmation = $state('');
 
-	const request = $derived(
-		matchEmailSchema.safeParse({
-			name: contact.name.trim(),
-			email: contact.email.trim(),
-			company: contact.company.trim(),
-			intent: contact.intent.trim(),
-			body
-		})
-	);
-	const invalid = $derived(
-		tried ? (request.error?.issues.map((issue) => String(issue.path[0])) ?? []) : []
-	);
+	const bodyInvalid = $derived(tried && !isBodyValid(body));
 
 	// Only the click on "Approve and send" calls this, so no email leaves without it.
 	async function send() {
 		if (status !== 'idle') return;
 		tried = true;
 		failure = '';
-		if (!request.success) {
+		const sender = trimmed(contact);
+		if (invalidContactFields(sender).length || !isBodyValid(body)) {
 			await tick();
-			document.getElementById(`${uid}-${String(request.error?.issues[0].path[0])}`)?.focus();
+			if (!fields?.focusInvalid()) document.getElementById(`${uid}-body`)?.focus();
 			return;
 		}
 		status = 'sending';
@@ -67,13 +48,15 @@
 			const response = await fetch('/api/match/email', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify(request.data)
+				body: JSON.stringify({ ...sender, body: body.trim() }),
+				signal: AbortSignal.timeout(REQUEST_LIMIT_MS)
 			});
+			const { message } = await response.json();
 			if (response.ok) {
 				status = 'sent';
+				confirmation = message ?? 'Your email is on its way to Wen.';
 				return;
 			}
-			const { message } = await response.json();
 			failure = message ?? NOT_CONFIRMED;
 		} catch {
 			// The mail service drops a repeat of the same draft, so trying again is safe.
@@ -82,12 +65,6 @@
 		status = 'idle';
 	}
 </script>
-
-{#snippet hint(key: string)}
-	{#if invalid.includes(key)}
-		<p id="{uid}-{key}-error" class="mt-1.5 text-sm text-orange-400">{HINTS[key]}</p>
-	{/if}
-{/snippet}
 
 <section class="rounded-xl border border-white/10 bg-surface-900 p-6" aria-labelledby="{uid}-title">
 	<div class="flex flex-wrap items-center justify-between gap-5">
@@ -118,29 +95,14 @@
 		novalidate
 		onsubmit={(event) => event.preventDefault()}
 	>
-		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-			{#each FIELDS as field (field.key)}
-				<div class="min-w-0">
-					<label for="{uid}-{field.key}" class="mb-1.5 block text-sm text-surface-50">
-						{field.label}
-					</label>
-					<input
-						id="{uid}-{field.key}"
-						class={CONTROL}
-						type={field.type}
-						autocomplete={field.autocomplete}
-						maxlength={field.max}
-						required
-						readonly={status !== 'idle'}
-						aria-invalid={invalid.includes(field.key)}
-						aria-describedby={invalid.includes(field.key) ? `${uid}-${field.key}-error` : undefined}
-						value={contact[field.key]}
-						oninput={(event) => (contact[field.key] = event.currentTarget.value)}
-					/>
-					{@render hint(field.key)}
-				</div>
-			{/each}
-		</div>
+		<ContactFields
+			bind:this={fields}
+			bind:contact
+			labels={LABELS}
+			hints={HINTS}
+			showErrors={tried}
+			readonly={status !== 'idle'}
+		/>
 
 		<label for="{uid}-body" class="mt-4 mb-1.5 block text-sm text-surface-50">Message</label>
 		<textarea
@@ -150,11 +112,15 @@
 			maxlength="4000"
 			required
 			readonly={status !== 'idle'}
-			aria-invalid={invalid.includes('body')}
-			aria-describedby={invalid.includes('body') ? `${uid}-body-error` : undefined}
+			aria-invalid={bodyInvalid}
+			aria-describedby={bodyInvalid ? `${uid}-body-error` : undefined}
 			bind:value={() => body, (value) => (editedBody = value)}
 		></textarea>
-		{@render hint('body')}
+		{#if bodyInvalid}
+			<p id="{uid}-body-error" class="mt-1.5 text-sm text-orange-400">
+				Write a message of at least 20 characters, in English.
+			</p>
+		{/if}
 
 		<div class="mt-4 flex flex-wrap items-center gap-4">
 			<!-- aria-disabled keeps the focus on the button while the email is sent. -->
@@ -162,7 +128,7 @@
 				{status === 'idle' ? 'Approve and send' : status === 'sending' ? 'Sending...' : 'Sent'}
 			</Button>
 			<p role="status" class="text-[15px] text-surface-50">
-				{status === 'sent' ? 'Your email is on its way to Wen.' : ''}
+				{confirmation}
 			</p>
 			<p role="alert" class="text-[15px] text-orange-400">{failure}</p>
 		</div>

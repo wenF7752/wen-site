@@ -8,19 +8,17 @@ import { layoutSky } from '$lib/map/layout';
 import { passageTitle, readFile, readText, type ReadFailure } from '$lib/map/passages';
 import { closestStars, rankPassages, splitVectors } from '$lib/map/ranks';
 import { starId, type Mode, type Phase, type Scene } from '$lib/map/sky-view';
-import {
-	mapEmbedResponseSchema,
-	mapSearchResponseSchema,
-	starMapSamplesFileSchema,
-	type mapEmbedRequestSchema,
-	type MapErrorBody,
-	type Search,
-	type Sky,
-	type SkyId,
-	type StarMapFile,
-	type StarMapSamplesFile
+import type {
+	MapEmbedRequest,
+	MapEmbedResponse,
+	MapErrorBody,
+	MapSearchResponse,
+	Search,
+	Sky,
+	SkyId,
+	StarMapFile,
+	StarMapSamplesFile
 } from '$lib/types/star-map';
-import type { z } from 'zod/v4';
 
 export interface PendingDocument {
 	name: string;
@@ -63,8 +61,31 @@ async function post(path: string, body: object): Promise<unknown> {
 	return data;
 }
 
-async function embed(request: z.infer<typeof mapEmbedRequestSchema>): Promise<Float32Array[]> {
-	const { vectors } = mapEmbedResponseSchema.parse(await post('/api/map/embed', request));
+// The two answers are checked by hand, which keeps zod out of the browser.
+const isRank = (value: unknown) => Number.isInteger(value) && (value as number) > 0;
+
+function isSearchResponse(value: unknown): value is MapSearchResponse {
+	const passages = (value as Partial<MapSearchResponse> | null)?.passages;
+	return (
+		Array.isArray(passages) &&
+		passages.every(
+			(passage) =>
+				typeof passage?.key === 'string' &&
+				(passage.keyword === null || isRank(passage.keyword)) &&
+				isRank(passage.vector)
+		)
+	);
+}
+
+// `atob` refuses a string that is not base64.
+function isEmbedResponse(value: unknown): value is MapEmbedResponse {
+	return typeof (value as Partial<MapEmbedResponse> | null)?.vectors === 'string';
+}
+
+async function embed(request: MapEmbedRequest): Promise<Float32Array[]> {
+	const data = await post('/api/map/embed', request);
+	if (!isEmbedResponse(data)) throw new TypeError('Bad embed answer');
+	const { vectors } = data;
 	const bytes = Uint8Array.from(atob(vectors), (char) => char.charCodeAt(0));
 	const split = splitVectors(bytes.buffer);
 	if (split.length !== (request.kind === 'document' ? request.texts.length : 1)) {
@@ -145,10 +166,12 @@ export class StarMap {
 		const waiting: Sky = { id, name: SAMPLE_NAMES[id], stars: [], near: [], searches: [] };
 		this.#show(waiting, null);
 		try {
-			this.#samples ??= starMapSamplesFileSchema.parse(
-				(await import('$lib/data/star-map-samples.json')).default
-			);
-			if (this.#sky === waiting) this.#show(this.#samples[id], null);
+			// TypeScript reads the JSON points as `number[]`. The data spec checks the file.
+			this.#samples ??= (await import('$lib/data/star-map-samples.json'))
+				.default as unknown as StarMapSamplesFile;
+			const sample = this.#samples[id];
+			if (!sample) throw new TypeError('The samples file has no such sky');
+			if (this.#sky === waiting) this.#show(sample, null);
 		} catch (err) {
 			console.warn('[map] sample load failed', err);
 			if (this.#sky !== waiting) return;
@@ -333,7 +356,9 @@ export class StarMap {
 
 	async #searchWen(question: string): Promise<Search> {
 		const { stars, searches } = this.#file.wen;
-		const { passages } = mapSearchResponseSchema.parse(await post('/api/map/search', { question }));
+		const data = await post('/api/map/search', { question });
+		if (!isSearchResponse(data)) throw new TypeError('Bad search answer');
+		const { passages } = data;
 		const live = passages.map(({ key }) => key);
 		// A knowledge base that changed since the recording has other passages than the map has stars.
 		if (passages.length !== stars.length || !stars.every(({ key }) => live.includes(key))) {

@@ -2,7 +2,8 @@ import { inspect } from 'node:util';
 import { APICallError } from 'ai';
 import { MockLanguageModelV3 } from 'ai/test';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { matchEventSchema, type MatchEvent } from '$lib/types/match';
+import type { MatchEvent } from '$lib/types/match';
+import { matchEventSchema } from '$lib/types/match-schemas';
 import { createTestDb } from '$lib/server/match/pglite-rpc';
 import { POST } from './+server';
 

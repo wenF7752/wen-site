@@ -6,7 +6,6 @@ export interface Project {
 	previewImage?: string;
 	tags: string[];
 	aiHighlight?: string;
-	status?: 'live' | 'in-progress' | 'archived';
 }
 
 export const projects: Project[] = [
@@ -15,9 +14,7 @@ export const projects: Project[] = [
 		description:
 			'This site. Built entirely with AI-assisted workflows to demonstrate modern development practices. Architecture planned by coding agents, implemented with AI-augmented editors.',
 		link: '#',
-		tags: ['Svelte 5', 'TypeScript', 'Tailwind v4', 'Agentic Workflow'],
-		aiHighlight: 'Meta-demonstration: built BY the AI workflow it showcases',
-		status: 'live'
+		tags: ['Svelte 5', 'TypeScript', 'Tailwind v4', 'Agentic Workflow']
 	},
 	{
 		title: 'Omabite',
@@ -27,7 +24,7 @@ export const projects: Project[] = [
 		liveUrl: 'https://omabite.food',
 		previewImage: '/projects/omabite.png',
 		tags: ['Next.js 16', 'React 19', 'TypeScript', 'Zod 4', 'SSE Pipeline'],
-		aiHighlight: 'Streamed multi-stage pipeline: search → shortlist → menu → dish pick, with graceful degradation',
-		status: 'live'
+		aiHighlight:
+			'Streamed multi-stage pipeline: search → shortlist → menu → dish pick, with graceful degradation'
 	}
 ];
